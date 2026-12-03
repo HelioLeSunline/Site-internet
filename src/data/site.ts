@@ -7,7 +7,7 @@ export const site = {
     "Le Sunline est une association qui produit et accompagne gratuitement des artistes, réalise l'émission rap SunLive et a créé le Cosmic, concours de freestyle et showcase.",
   email: '', // À COMPLÉTER : email de contact officiel
   socials: {
-    instagram: 'https://www.instagram.com/sunline.studio/',
+    instagram: 'https://www.instagram.com/le.sunline/',
     youtube: 'https://www.youtube.com/@sunline.studio',
     twitch: '', // À COMPLÉTER : lien de la chaîne Twitch
   },
@@ -28,7 +28,7 @@ export const socialLinks = (
 /** Lien de contact principal : l'email s'il est renseigné, sinon Instagram. */
 export const contact = site.email
   ? { href: `mailto:${site.email}`, label: site.email, cta: 'Écrire un email' }
-  : { href: site.socials.instagram, label: '@sunline.studio', cta: 'Nous écrire sur Instagram' };
+  : { href: site.socials.instagram, label: '@le.sunline', cta: 'Nous écrire sur Instagram' };
 
 // Chiffres déclaratifs — les compteurs d'éditions/vues/artistes reçus sont calculés automatiquement.
 export const manualStats = [
