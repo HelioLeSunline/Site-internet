@@ -2,6 +2,7 @@
 export const site = {
   name: 'Le Sunline',
   baseline: 'Production · Accompagnement · Live',
+  slogan: 'L’union des artistes et des professionnels du son',
   description:
     "Le Sunline est une association qui produit et accompagne gratuitement des artistes, réalise l'émission Sunlive et organise le Cosmic, concours de freestyle et showcase.",
   email: 'contact@lesunline.fr', // À CONFIRMER

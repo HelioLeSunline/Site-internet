@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
 import Visual from '../components/Visual.astro';
+import { site } from '../data/site';
 const values = [
   { t: 'Exigence', d: 'Un son professionnel pour chaque projet, sans compromis sur la qualité.' },
   { t: 'Gratuité', d: 'Notre accompagnement est gratuit : le talent ne doit pas dépendre des moyens.' },
@@ -35,7 +36,7 @@ const team = [
           Aujourd'hui, Le Sunline accompagne gratuitement une dizaine d'artistes, réalise l'émission Sunlive
           diffusée sur Twitch et YouTube, et a créé le Cosmic, concours de freestyle et showcase.
         </p>
-        <blockquote>Le luxe du son, accessible à tous.</blockquote>
+        <blockquote>{site.slogan}</blockquote>
       </div>
     </div>
   </section>

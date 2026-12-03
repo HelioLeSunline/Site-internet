@@ -4,7 +4,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import SunLogo from '../components/SunLogo.astro';
 import ArtistCard from '../components/ArtistCard.astro';
 import Visual from '../components/Visual.astro';
-import { manualStats } from '../data/site';
+import { manualStats, site } from '../data/site';
 import { sunliveStats, fmtNumber } from '../data/stats';
 
 const artists = (await getCollection('artists')).sort((a, b) => a.data.order - b.data.order);
@@ -51,6 +51,7 @@ const pillars = [
       <div class="hero-mark reveal"><SunLogo size={150} /></div>
       <h1 class="reveal">Le Sunline</h1>
       <p class="eyebrow centered reveal">Studio · Label associatif · Live</p>
+      <p class="slogan reveal">{site.slogan}</p>
       <p class="hero-lead reveal">
         Nous produisons, accompagnons et mettons en lumière les artistes de demain. Gratuitement.
       </p>
@@ -267,6 +268,14 @@ const pillars = [
     font-size: clamp(2.6rem, 9vw, 7.5rem);
     letter-spacing: 0.02em;
     margin-bottom: 1.4rem;
+  }
+  .slogan {
+    font-family: var(--display);
+    font-stretch: 112%;
+    font-weight: 500;
+    font-size: clamp(1.1rem, 2vw, 1.5rem);
+    margin: 0 auto 1rem;
+    max-width: 30ch;
   }
   .hero-lead {
     max-width: 32rem;
