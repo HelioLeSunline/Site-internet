@@ -33,6 +33,15 @@ const groups = [
     lead="Émissions, concours, concerts, showcases : la chronologie complète de ce que Le Sunline a produit."
   />
   {
+    groups.length === 0 && (
+      <section class="section">
+        <div class="container">
+          <p class="lead">La chronologie complète de nos événements arrive bientôt.</p>
+        </div>
+      </section>
+    )
+  }
+  {
     groups.map((g) => (
       <section class="section">
         <div class="container">

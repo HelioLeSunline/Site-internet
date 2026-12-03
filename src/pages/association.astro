@@ -1,42 +1,75 @@
 ---
+import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
 import Visual from '../components/Visual.astro';
 import { site } from '../data/site';
+const sunlive = (await getCollection('sunlive')).sort((a, b) => b.data.edition - a.data.edition);
+const photo = sunlive.find((e) => e.data.edition === 4)?.data.cover ?? sunlive[0]?.data.cover;
+const activities = [
+  {
+    t: 'Production',
+    d: 'Le Sunline Studio enregistre et mixe les projets des artistes que nous accompagnons.',
+  },
+  {
+    t: 'Accompagnement',
+    d: "Une dizaine d'artistes sont accompagnés gratuitement par l'association.",
+  },
+  {
+    t: 'SunLive',
+    d: `Notre émission rap, diffusée en direct sur Twitch puis sur YouTube : ${sunlive.length} éditions à ce jour.`,
+  },
+  {
+    t: 'Cosmic',
+    d: `Un concept original de concours de freestyle suivi d'un showcase : ${site.cosmicEditions} éditions produites.`,
+  },
+];
 const values = [
-  { t: 'Exigence', d: 'Un son professionnel pour chaque projet, sans compromis sur la qualité.' },
+  { t: 'Exigence', d: 'Un son de qualité professionnelle pour chaque projet.' },
   { t: 'Gratuité', d: 'Notre accompagnement est gratuit : le talent ne doit pas dépendre des moyens.' },
-  { t: 'Transmission', d: 'Apprendre, partager les savoir-faire du studio et de la scène.' },
+  { t: 'Transmission', d: 'Partager les savoir-faire du studio et de la scène.' },
   { t: 'Exposition', d: 'Donner une vraie visibilité aux artistes : live, vidéo, événements.' },
 ];
-// Équipe — à compléter
-const team = [
-  { name: 'Nom Prénom', role: 'Président·e · Ingénieur du son', photo: undefined },
-  { name: 'Nom Prénom', role: 'Trésorier·ère', photo: undefined },
-  { name: 'Nom Prénom', role: 'Secrétaire', photo: undefined },
-];
 ---
-<BaseLayout title="L'association" description="Histoire, mission et équipe de l'association Le Sunline.">
-  <PageHero
-    eyebrow="L'association"
-    title="La maison <em>Le Sunline</em>"
-    lead="Une association qui produit, accompagne et diffuse des artistes, avec l'exigence d'un studio professionnel."
-  />
+<BaseLayout title="L'association" description="Le Sunline : une association qui réunit artistes et professionnels du son.">
+  <PageHero eyebrow="L'association" title="Le <em>Sunline</em>" lead={site.slogan} />
   <section class="section">
     <div class="container story">
-      <div class="reveal"><Visual alt="L'équipe du Sunline" ratio="4/5" label="Photo de l'équipe" /></div>
+      <div class="reveal"><Visual src={photo} alt="Les artistes du SunLive" ratio="4/3" /></div>
       <div class="prose">
-        <span class="eyebrow">Notre histoire</span>
-        <h2>D'un studio à une communauté</h2>
+        <span class="eyebrow">Qui sommes-nous</span>
+        <h2>Artistes et professionnels du son, ensemble</h2>
         <p>
-          <strong>Texte à remplacer.</strong> Raconte ici la naissance du Sunline : l'année de création, l'idée de départ,
-          les premières sessions, comment l'association s'est structurée.
+          Le Sunline est une association qui <strong>produit et accompagne des artistes</strong>. Une dizaine
+          d'entre eux sont suivis <strong>gratuitement</strong> : enregistrement, mixage, conseils et mise en lumière.
         </p>
         <p>
-          Aujourd'hui, Le Sunline accompagne gratuitement une dizaine d'artistes, réalise l'émission Sunlive
-          diffusée sur Twitch et YouTube, et a créé le Cosmic, concours de freestyle et showcase.
+          L'association réalise <strong>le SunLive</strong>, une émission rap diffusée en direct sur Twitch puis sur YouTube,
+          et a créé <strong>le Cosmic</strong>, un concours de freestyle suivi d'un showcase.
+        </p>
+        <p>
+          Prochaine étape : ouvrir <a href="/projet-studio/">un studio associatif</a> pour accueillir nos membres.
         </p>
         <blockquote>{site.slogan}</blockquote>
+      </div>
+    </div>
+  </section>
+  <section class="section section--noir-2">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Nos activités</span>
+          <h2>Ce que nous faisons</h2>
+        </div>
+      </div>
+      <div class="grid grid--4">
+        {activities.map((a, i) => (
+          <div class="item reveal">
+            <span class="n">0{i + 1}</span>
+            <h3>{a.t}</h3>
+            <p class="muted">{a.d}</p>
+          </div>
+        ))}
       </div>
     </div>
   </section>
@@ -48,29 +81,10 @@ const team = [
       </div>
       <div class="grid grid--4">
         {values.map((v, i) => (
-          <div class="value reveal">
+          <div class="item item--clair reveal">
             <span class="n">0{i + 1}</span>
             <h3>{v.t}</h3>
             <p class="muted">{v.d}</p>
-          </div>
-        ))}
-      </div>
-    </div>
-  </section>
-  <section class="section">
-    <div class="container">
-      <div class="section-head">
-        <div>
-          <span class="eyebrow">L'équipe</span>
-          <h2>Le bureau</h2>
-        </div>
-      </div>
-      <div class="grid grid--3">
-        {team.map((m) => (
-          <div class="member reveal">
-            <Visual src={m.photo} alt={m.name} ratio="1/1" label={m.name} />
-            <h3>{m.name}</h3>
-            <p class="muted">{m.role}</p>
           </div>
         ))}
       </div>
@@ -80,7 +94,7 @@ const team = [
 <style>
   .story {
     display: grid;
-    grid-template-columns: 1fr 1.2fr;
+    grid-template-columns: 1.1fr 1fr;
     gap: clamp(2.5rem, 6vw, 6rem);
     align-items: center;
   }
@@ -92,22 +106,20 @@ const team = [
   .story h2 {
     margin-top: 0;
   }
-  .value {
-    border-top: 1px solid rgba(11, 11, 11, 0.18);
-    padding-top: 2rem;
+  .item {
+    border-top: 1px solid rgba(255, 255, 255, 0.18);
+    padding-top: 1.8rem;
+  }
+  .item--clair {
+    border-color: rgba(10, 10, 10, 0.18);
   }
   .n {
-    font-family: var(--display);
     font-stretch: 125%;
     font-weight: 700;
-    color: var(--encre);
+    font-size: 0.8rem;
+    color: var(--gris);
   }
-  .member h3 {
-    margin: 1.3rem 0 0.2rem;
-  }
-  .member p {
-    font-size: 0.75rem;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
+  .item h3 {
+    margin-top: 0.8rem;
   }
 </style>

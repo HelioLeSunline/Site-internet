@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
-import { site } from '../data/site';
+import { site, socialLinks, contact } from '../data/site';
 ---
 <BaseLayout title="Contact" description="Contacter l'association Le Sunline.">
   <PageHero eyebrow="Contact" title="Parlons <em>ensemble</em>" lead="Artiste, partenaire, collectivité ou média : écrivez-nous." />
@@ -9,11 +9,11 @@ import { site } from '../data/site';
     <div class="container cols">
       <div>
         <span class="eyebrow">Directement</span>
-        <p><a class="mail" href={`mailto:${site.email}`}>{site.email}</a></p>
+        <p><a class="mail" href={contact.href} target={site.email ? undefined : '_blank'} rel="noopener">{contact.label}</a></p>
         <ul>
-          <li><a href={site.socials.instagram} target="_blank" rel="noopener">Instagram</a></li>
-          <li><a href={site.socials.youtube} target="_blank" rel="noopener">YouTube</a></li>
-          <li><a href={site.socials.twitch} target="_blank" rel="noopener">Twitch</a></li>
+          {socialLinks.map(([label, url]) => (
+            <li><a href={url} target="_blank" rel="noopener">{label}</a></li>
+          ))}
         </ul>
       </div>
       {
@@ -36,8 +36,11 @@ import { site } from '../data/site';
           </form>
         ) : (
           <div class="note">
-            <p class="muted">Le formulaire de contact sera activé prochainement. En attendant, écrivez-nous par email.</p>
-            <a class="btn btn--plein" href={`mailto:${site.email}`}>Écrire un email</a>
+            <p class="lead">
+              Pour toute demande (accompagnement, passage au SunLive, partenariat, projet de studio),
+              contactez-nous directement : nous répondons rapidement.
+            </p>
+            <a class="btn btn--plein" href={contact.href} target={site.email ? undefined : '_blank'} rel="noopener">{contact.cta}</a>
           </div>
         )
       }
@@ -58,8 +61,9 @@ import { site } from '../data/site';
   .mail {
     font-family: var(--display);
     font-stretch: 125%;
-    font-size: clamp(1.6rem, 3vw, 2.4rem);
-    color: var(--accent);
+    font-weight: 700;
+    font-size: clamp(1.4rem, 3vw, 2.2rem);
+    overflow-wrap: anywhere;
   }
   ul {
     list-style: none;
@@ -67,8 +71,10 @@ import { site } from '../data/site';
     margin: 2rem 0 0;
   }
   li a {
+    font-stretch: 125%;
     font-size: 0.72rem;
-    letter-spacing: 0.26em;
+    font-weight: 600;
+    letter-spacing: 0.24em;
     text-transform: uppercase;
     line-height: 2.6;
     color: var(--gris-clair);
@@ -83,10 +89,11 @@ import { site } from '../data/site';
   label {
     display: grid;
     gap: 0.5rem;
+    font-stretch: 125%;
     font-size: 0.66rem;
-    letter-spacing: 0.26em;
+    font-weight: 600;
+    letter-spacing: 0.24em;
     text-transform: uppercase;
-    color: var(--accent);
   }
   input,
   select,
@@ -98,7 +105,7 @@ import { site } from '../data/site';
     color: var(--blanc);
     background: transparent;
     border: 0;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.35);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.3);
     padding: 0.7rem 0;
   }
   select option {

@@ -2,22 +2,17 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
-import { site } from '../data/site';
+import { site, contact } from '../data/site';
 import { sunliveStats, fmtNumber } from '../data/stats';
 
-const [artists, sunlive, cosmic, events] = await Promise.all([
-  getCollection('artists'),
-  getCollection('sunlive'),
-  getCollection('cosmic'),
-  getCollection('events'),
-]);
+const [artists, sunlive] = await Promise.all([getCollection('artists'), getCollection('sunlive')]);
 const { totalViews, uniqueArtists } = sunliveStats(sunlive);
 const proofs = [
   { v: String(sunlive.length), l: 'émissions SunLive diffusées' },
   { v: fmtNumber(totalViews), l: 'vues sur YouTube' },
   { v: String(uniqueArtists), l: 'artistes reçus sur le plateau du SunLive' },
-  { v: String(cosmic.length), l: 'éditions du Cosmic organisées' },
-  { v: '10', l: 'artistes accompagnés gratuitement' }, // À CONFIRMER
+  { v: String(site.cosmicEditions), l: 'éditions du Cosmic organisées' },
+  { v: '10', l: 'artistes accompagnés gratuitement' },
 ];
 const uses = [
   { t: 'Studio d’enregistrement', d: 'Enregistrement, mixage et mastering des projets des artistes accompagnés et des membres.' },
@@ -26,7 +21,7 @@ const uses = [
   { t: 'Lieu de rencontre', d: 'Accueillir les adhérents, créer du lien entre artistes, organiser des sessions ouvertes.' },
 ];
 const needs = [
-  'Un local d’environ XX m² (à préciser), idéalement isolable phoniquement',
+  'Un local pouvant accueillir un studio d’enregistrement, idéalement isolable phoniquement',
   'Accès à l’électricité et à une connexion internet pour la diffusion en direct',
   'Une convention d’occupation adaptée à une association sans but lucratif',
 ];
@@ -41,7 +36,7 @@ const needs = [
     lead="Le Sunline souhaite ouvrir un studio d'enregistrement associatif pour accueillir ses membres, ses artistes et les jeunes du territoire. Nous recherchons un local auprès des collectivités."
   >
     <div class="actions reveal">
-      <a class="btn btn--plein" href={`mailto:${site.email}?subject=Projet%20de%20studio%20associatif`}>Nous contacter</a>
+      <a class="btn btn--plein" href="/contact/">Nous contacter</a>
       <a class="btn" href="#bilan">Voir notre bilan</a>
     </div>
   </PageHero>
@@ -64,7 +59,7 @@ const needs = [
       <p class="center links">
         <a class="link-arrow" href="/sunlive/" style="color:var(--encre)">Les SunLive →</a>
         <a class="link-arrow" href="/cosmic/" style="color:var(--encre)">Le Cosmic →</a>
-        <a class="link-arrow" href="/artistes/" style="color:var(--encre)">Les artistes →</a>
+        {artists.length > 0 && <a class="link-arrow" href="/artistes/" style="color:var(--encre)">Les artistes →</a>}
       </p>
     </div>
   </section>
@@ -101,7 +96,7 @@ const needs = [
         participation aux événements de la ville, valorisation des partenaires dans nos émissions.
       </p>
       <div class="actions">
-        <a class="btn btn--plein" href={`mailto:${site.email}?subject=Projet%20de%20studio%20associatif`}>Échanger avec nous</a>
+        <a class="btn btn--plein" href="/contact/">Échanger avec nous</a>
       </div>
     </div>
   </section>

@@ -9,7 +9,7 @@ const artists = (await getCollection('artists')).sort((a, b) => a.data.order - b
   <PageHero
     eyebrow="Accompagnement"
     title="Nos <em>artistes</em>"
-    lead={`${artists.length} artistes accompagnés gratuitement par Le Sunline : production, mixage, image, scène et diffusion.`}
+    lead={artists.length > 0 ? `${artists.length} artistes accompagnés gratuitement par Le Sunline.` : 'Une dizaine d’artistes sont accompagnés gratuitement par Le Sunline. Leurs fiches arrivent bientôt.'}
   />
   <section class="section">
     <div class="container">

@@ -19,8 +19,8 @@ const jsonLd = {
   name: 'Le Sunline',
   url: 'https://lesunline.fr',
   description: site.description,
-  email: site.email,
-  sameAs: Object.values(site.socials),
+  ...(site.email ? { email: site.email } : {}),
+  sameAs: Object.values(site.socials).filter(Boolean),
 };
 ---
 <!doctype html>

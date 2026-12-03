@@ -3,20 +3,22 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHero from '../../components/PageHero.astro';
 import EditionCard from '../../components/EditionCard.astro';
+import { site } from '../../data/site';
 const editions = (await getCollection('cosmic')).sort((a, b) => a.data.edition - b.data.edition);
 const totalCandidats = editions.reduce((n, e) => n + (e.data.stats.candidats ?? 0), 0);
 const totalSpectateurs = editions.reduce((n, e) => n + (e.data.stats.spectateurs ?? 0), 0);
+const count = Math.max(editions.length, site.cosmicEditions);
 const steps = [
-  { n: 'I', t: 'Inscriptions', d: 'Le concours est ouvert à tous les freestyleurs, débutants comme confirmés.' },
-  { n: 'II', t: 'Battles', d: 'Les candidats s’affrontent devant un jury et le public, tour après tour.' },
-  { n: 'III', t: 'Showcase', d: 'La soirée se conclut sur scène avec les artistes accompagnés par Le Sunline.' },
+  { n: '01', t: 'Le concours', d: 'Un concours de freestyle : les artistes montent sur scène et improvisent.' },
+  { n: '02', t: 'Le showcase', d: 'La soirée se poursuit avec un showcase : des artistes en live devant le public.' },
+  { n: `${count}`, t: 'Éditions', d: `${count} éditions du Cosmic ont déjà été produites par Le Sunline.` },
 ];
 ---
 <BaseLayout title="Cosmic" description="Cosmic, le concours de freestyle et showcase imaginé par Le Sunline.">
   <PageHero
     eyebrow="Concept original"
     title="Cosmic, <em>freestyle</em> &amp; showcase"
-    lead={`Un concept imaginé et produit par Le Sunline : un concours de freestyle ouvert à tous, suivi d'un showcase. ${editions.length} éditions à ce jour.`}
+    lead={`Un concept imaginé et produit par Le Sunline : un concours de freestyle suivi d'un showcase. ${count} éditions à ce jour.`}
   />
   <section class="section section--clair">
     <div class="container">
@@ -41,7 +43,7 @@ const steps = [
       }
     </div>
   </section>
-  <section class="section">
+  {editions.length > 0 && <section class="section">
     <div class="container">
       <div class="section-head"><h2 class="reveal">Les éditions</h2></div>
       <div class="grid grid--3">
@@ -60,7 +62,7 @@ const steps = [
         }
       </div>
     </div>
-  </section>
+  </section>}
 </BaseLayout>
 <style>
   .steps {

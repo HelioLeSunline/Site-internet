@@ -1,6 +1,9 @@
 ---
 import SunLogo from './SunLogo.astro';
-import { site } from '../data/site';
+import { getCollection } from 'astro:content';
+import { site, socialLinks, contact } from '../data/site';
+const hasArtists = (await getCollection('artists')).length > 0;
+const hasEvents = (await getCollection('events')).length > 0;
 const year = new Date().getFullYear();
 ---
 <footer class="site-footer">
@@ -15,20 +18,18 @@ const year = new Date().getFullYear();
         <div>
           <h4>Explorer</h4>
           <a href="/association/">L'association</a>
-          <a href="/sunlive/">Sunlive</a>
+          <a href="/sunlive/">SunLive</a>
           <a href="/cosmic/">Cosmic</a>
-          <a href="/artistes/">Artistes</a>
-          <a href="/evenements/">Événements</a>
+          {hasArtists && <a href="/artistes/">Artistes</a>}
+          {hasEvents && <a href="/evenements/">Événements</a>}
         </div>
         <div>
           <h4>Nous suivre</h4>
-          <a href={site.socials.youtube} target="_blank" rel="noopener">YouTube</a>
-          <a href={site.socials.twitch} target="_blank" rel="noopener">Twitch</a>
-          <a href={site.socials.instagram} target="_blank" rel="noopener">Instagram</a>
+          {socialLinks.map(([label, url]) => <a href={url} target="_blank" rel="noopener">{label}</a>)}
         </div>
         <div>
           <h4>Contact</h4>
-          <a href={`mailto:${site.email}`}>{site.email}</a>
+          <a href={contact.href}>{contact.label}</a>
           <a href="/projet-studio/">Projet de studio</a>
           <a href="/contact/">Nous écrire</a>
         </div>

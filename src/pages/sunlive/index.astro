@@ -16,7 +16,7 @@ const { totalViews, uniqueArtists } = sunliveStats(editions);
   >
     <div class="actions reveal">
       <a class="btn btn--plein" href={site.socials.youtube} target="_blank" rel="noopener">Chaîne YouTube</a>
-      <a class="btn" href={site.socials.twitch} target="_blank" rel="noopener">Live Twitch</a>
+      {site.socials.twitch && <a class="btn" href={site.socials.twitch} target="_blank" rel="noopener">Live Twitch</a>}
     </div>
   </PageHero>
   <section class="section">

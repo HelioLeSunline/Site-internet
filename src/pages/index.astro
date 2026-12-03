@@ -11,12 +11,13 @@ const artists = (await getCollection('artists')).sort((a, b) => a.data.order - b
 const sunlive = (await getCollection('sunlive')).sort((a, b) => b.data.edition - a.data.edition);
 const cosmic = (await getCollection('cosmic')).sort((a, b) => a.data.edition - b.data.edition);
 const { totalViews, uniqueArtists } = sunliveStats(sunlive);
+const cosmicCount = Math.max(cosmic.length, site.cosmicEditions);
 
 const stats = [
   { value: String(sunlive.length), label: 'Émissions SunLive' },
   { value: fmtNumber(totalViews), label: 'Vues sur YouTube' },
   { value: String(uniqueArtists), label: 'Artistes reçus sur le plateau' },
-  { value: String(cosmic.length), label: 'Éditions du Cosmic' },
+  { value: String(cosmicCount), label: 'Éditions du Cosmic' },
   ...manualStats,
 ].filter((s) => s.value !== '—' && s.value !== '0');
 
@@ -27,17 +28,17 @@ const pillars = [
   {
     n: '01',
     title: 'Production',
-    text: 'Enregistrement, mixage, mastering : nous produisons les projets de nos artistes avec une exigence de studio professionnel.',
+    text: 'Enregistrement et mixage : avec le Sunline Studio, nous produisons les projets de nos artistes avec une exigence professionnelle.',
   },
   {
     n: '02',
     title: 'Accompagnement',
-    text: "Une dizaine d'artistes suivis gratuitement : direction artistique, image, scène, stratégie de sortie.",
+    text: "Une dizaine d'artistes accompagnés gratuitement dans leurs projets musicaux.",
   },
   {
     n: '03',
     title: 'Live',
-    text: "Le SunLive sur YouTube et Twitch, le Cosmic, des showcases : nous donnons de la scène et de l'audience à nos artistes.",
+    text: "Le SunLive sur YouTube et Twitch, le Cosmic et ses showcases : nous donnons de la scène et de l'audience aux artistes.",
   },
 ];
 ---
@@ -148,12 +149,17 @@ const pillars = [
         <span class="eyebrow reveal">L'événement</span>
         <h2 class="reveal">Cosmic</h2>
         <p class="lead reveal">
-          {cosmic.length} éditions d'un concept imaginé par Le Sunline : un concours de freestyle ouvert à tous,
-          suivi d'un showcase de nos artistes.
+          {cosmicCount} éditions d'un concept imaginé par Le Sunline : un concours de freestyle suivi d'un showcase.
         </p>
-        <a class="btn reveal" href="/cosmic/">Revivre le Cosmic</a>
+        <a class="btn reveal" href="/cosmic/">Découvrir le Cosmic</a>
       </div>
-      <ol class="cosmic-list">
+      {cosmic.length === 0 && (
+        <div class="cosmic-count reveal" aria-label={`${cosmicCount} éditions`}>
+          <span>{String(cosmicCount).padStart(2, '0')}</span>
+          <small>Éditions</small>
+        </div>
+      )}
+      {cosmic.length > 0 && <ol class="cosmic-list">
         {
           cosmic.map((c) => (
             <li class="reveal">
@@ -165,7 +171,7 @@ const pillars = [
             </li>
           ))
         }
-      </ol>
+      </ol>}
     </div>
   </section>
 
@@ -452,6 +458,27 @@ const pillars = [
     font-size: 0.7rem;
     letter-spacing: 0.2em;
     color: var(--gris);
+  }
+
+  .cosmic-count {
+    text-align: center;
+    font-family: var(--display);
+    font-stretch: 125%;
+    text-transform: uppercase;
+  }
+  .cosmic-count span {
+    display: block;
+    font-weight: 800;
+    font-size: clamp(7rem, 18vw, 14rem);
+    line-height: 0.9;
+    color: transparent;
+    -webkit-text-stroke: 1.5px var(--blanc);
+  }
+  .cosmic-count small {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.4em;
+    color: var(--gris-clair);
   }
 
   /* PROJET */

@@ -1,11 +1,16 @@
 ---
+import { getCollection } from 'astro:content';
 import SunLogo from './SunLogo.astro';
+// Les rubriques sans contenu sont masquées automatiquement.
+const hasArtists = (await getCollection('artists')).length > 0;
+const hasEvents = (await getCollection('events')).length > 0;
 const nav = [
   { href: '/association/', label: "L'association" },
-  { href: '/sunlive/', label: 'Sunlive' },
+  { href: '/sunlive/', label: 'SunLive' },
   { href: '/cosmic/', label: 'Cosmic' },
-  { href: '/artistes/', label: 'Artistes' },
-  { href: '/evenements/', label: 'Événements' },
+  ...(hasArtists ? [{ href: '/artistes/', label: 'Artistes' }] : []),
+  ...(hasEvents ? [{ href: '/evenements/', label: 'Événements' }] : []),
+  { href: '/contact/', label: 'Contact' },
 ];
 const path = Astro.url.pathname;
 ---
