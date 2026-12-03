@@ -4,7 +4,7 @@ export const site = {
   baseline: 'Production · Accompagnement · Live',
   slogan: 'L’union des artistes et des professionnels du son',
   description:
-    "Le Sunline est une association qui produit et accompagne gratuitement des artistes, réalise l'émission rap SunLive et a créé le Cosmic, concours de freestyle et showcase.",
+    "Le Sunline est une association qui produit et accompagne des artistes, réalise l'émission rap SunLive et a créé le Cosmic, concours de freestyle et showcase.",
   email: '', // À COMPLÉTER : email de contact officiel
   socials: {
     instagram: 'https://www.instagram.com/le.sunline/',
@@ -32,5 +32,5 @@ export const contact = site.email
 
 // Chiffres déclaratifs — les compteurs d'éditions/vues/artistes reçus sont calculés automatiquement.
 export const manualStats = [
-  { value: '10', label: 'Artistes accompagnés gratuitement' },
+  { value: '10', label: 'Artistes accompagnés' },
 ];
