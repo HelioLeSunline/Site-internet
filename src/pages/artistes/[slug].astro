@@ -15,7 +15,7 @@ const d = entry.data;
 const has = (refs: { id: string }[]) => refs.some((r) => r.id === entry.id);
 const appearances = [
   ...(await getCollection('sunlive', (e) => has(e.data.artists))).map((e) => ({
-    href: `/sunlive/${e.id}/`, kind: 'Sunlive', title: e.data.title, date: e.data.date,
+    href: `/sunlive/${e.id}/`, kind: 'SunLive', title: e.data.title, date: e.data.date,
   })),
   ...(await getCollection('cosmic', (e) => has(e.data.showcase))).map((e) => ({
     href: `/cosmic/${e.id}/`, kind: 'Cosmic · Showcase', title: e.data.title, date: e.data.date,
@@ -23,7 +23,7 @@ const appearances = [
   ...(await getCollection('events', (e) => has(e.data.artists))).map((e) => ({
     href: '/evenements/', kind: e.data.category, title: e.data.title, date: e.data.date,
   })),
-].sort((a, b) => b.date.valueOf() - a.date.valueOf());
+].sort((a, b) => (b.date?.valueOf() ?? 0) - (a.date?.valueOf() ?? 0));
 
 const linkLabels: Record<string, string> = {
   instagram: 'Instagram', youtube: 'YouTube', spotify: 'Spotify', soundcloud: 'SoundCloud', tiktok: 'TikTok',
@@ -68,7 +68,7 @@ const fmt = new Intl.DateTimeFormat('fr-FR', { month: 'long', year: 'numeric' })
                 <a href={a.href}>
                   <span class="k">{a.kind}</span>
                   <span class="t">{a.title}</span>
-                  <span class="d">{fmt.format(a.date)}</span>
+                  {a.date && <span class="d">{fmt.format(a.date)}</span>}
                 </a>
               </li>
             ))}
@@ -82,7 +82,7 @@ const fmt = new Intl.DateTimeFormat('fr-FR', { month: 'long', year: 'numeric' })
   .artist {
     padding: clamp(8rem, 14vw, 10rem) 0 var(--section);
     background:
-      radial-gradient(ellipse 50% 60% at 100% 0%, rgba(201, 162, 75, 0.12), transparent 70%),
+      radial-gradient(ellipse 50% 60% at 100% 0%, rgba(255, 255, 255, 0.05), transparent 70%),
       var(--noir);
   }
   .cols {
@@ -108,21 +108,22 @@ const fmt = new Intl.DateTimeFormat('fr-FR', { month: 'long', year: 'numeric' })
     font-size: 0.68rem;
     letter-spacing: 0.26em;
     text-transform: uppercase;
-    color: var(--taupe-clair);
+    color: var(--gris-clair);
     margin-bottom: 2.5rem;
   }
   .tagline {
-    font-family: var(--serif);
-    font-style: italic;
+    font-family: var(--display);
+    font-stretch: 125%;
+    font-weight: 700;
     font-size: 1.6rem;
     line-height: 1.35;
-    color: var(--or-clair);
+    color: var(--accent);
   }
   .since {
     font-size: 0.7rem;
     letter-spacing: 0.24em;
     text-transform: uppercase;
-    color: var(--taupe);
+    color: var(--gris);
     margin-bottom: 2.5rem;
   }
   .links {
@@ -145,25 +146,26 @@ const fmt = new Intl.DateTimeFormat('fr-FR', { month: 'long', year: 'numeric' })
     gap: 1rem;
     align-items: baseline;
     padding: 1.4rem 0;
-    border-bottom: 1px solid rgba(201, 162, 75, 0.2);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
   }
   .apps a:hover .t {
-    color: var(--or-clair);
+    color: var(--accent);
   }
   .k {
     font-size: 0.64rem;
     letter-spacing: 0.24em;
     text-transform: uppercase;
-    color: var(--or);
+    color: var(--accent);
   }
   .t {
-    font-family: var(--serif);
+    font-family: var(--display);
+    font-stretch: 125%;
     font-size: 1.5rem;
     transition: color 0.3s;
   }
   .d {
     font-size: 0.8rem;
-    color: var(--taupe);
+    color: var(--gris);
   }
   @media (max-width: 600px) {
     .apps a {

@@ -4,60 +4,66 @@ interface Props {
   href: string;
   kicker: string;
   title: string;
-  summary: string;
-  date: Date;
+  summary?: string;
+  date?: Date;
+  meta?: string; // ex. « 7 663 vues »
   cover?: string;
   youtubeId?: string;
+  large?: boolean;
 }
-const { href, kicker, title, summary, date, cover, youtubeId } = Astro.props;
-const img = cover ?? (youtubeId ? `https://i.ytimg.com/vi/${youtubeId}/hqdefault.jpg` : undefined);
+const { href, kicker, title, summary, date, meta, cover, youtubeId, large = false } = Astro.props;
+const img = cover ?? (youtubeId ? `https://i.ytimg.com/vi/${youtubeId}/maxresdefault.jpg` : undefined);
 const fmt = new Intl.DateTimeFormat('fr-FR', { month: 'long', year: 'numeric' });
+const right = date ? fmt.format(date) : meta;
 ---
-<a class="edition-card reveal" href={href}>
-  <Visual src={img} alt={title} ratio="16/10" label={title} />
+<a class:list={['edition-card reveal', { large }]} href={href}>
+  <Visual src={img} alt={title} ratio="16/9" label={title} />
   <div class="body">
     <div class="top">
       <span>{kicker}</span>
-      <time datetime={date.toISOString()}>{fmt.format(date)}</time>
+      {right && <span class="muted">{right}</span>}
     </div>
     <h3>{title}</h3>
-    <p>{summary}</p>
-    <span class="link-arrow">Découvrir <span aria-hidden="true">→</span></span>
+    {summary && <p>{summary}</p>}
   </div>
 </a>
 <style>
   .edition-card {
     display: flex;
     flex-direction: column;
-    background: var(--noir-2);
-    border: 1px solid rgba(201, 162, 75, 0.12);
-    transition: border-color 0.5s var(--ease);
     height: 100%;
   }
-  .edition-card:hover {
-    border-color: rgba(201, 162, 75, 0.5);
-  }
   .body {
-    padding: 1.8rem 1.8rem 2rem;
-    display: flex;
-    flex-direction: column;
-    flex: 1;
+    padding-top: 1.3rem;
+    border-top: 1px solid transparent;
   }
   .top {
     display: flex;
     justify-content: space-between;
-    font-size: 0.64rem;
-    letter-spacing: 0.26em;
+    gap: 1rem;
+    font-stretch: 125%;
+    font-size: 0.62rem;
+    font-weight: 600;
+    letter-spacing: 0.24em;
     text-transform: uppercase;
-    color: var(--or);
-    margin-bottom: 0.9rem;
+    margin-bottom: 0.7rem;
   }
-  .top time {
-    color: var(--taupe);
+  .top .muted {
+    color: var(--gris);
+  }
+  h3 {
+    margin-bottom: 0.5rem;
+    transition: opacity 0.3s;
+  }
+  .large h3 {
+    font-size: clamp(1.6rem, 3vw, 2.6rem);
+  }
+  .edition-card:hover h3 {
+    opacity: 0.7;
   }
   p {
-    color: var(--taupe-clair);
-    font-size: 0.95rem;
-    flex: 1;
+    color: var(--gris-clair);
+    font-size: 0.92rem;
+    margin: 0;
   }
 </style>

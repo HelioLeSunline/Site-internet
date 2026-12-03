@@ -1,79 +1,101 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Monogram from '../components/Monogram.astro';
+import SunLogo from '../components/SunLogo.astro';
 import ArtistCard from '../components/ArtistCard.astro';
-import EditionCard from '../components/EditionCard.astro';
+import Visual from '../components/Visual.astro';
 import { manualStats } from '../data/site';
+import { sunliveStats, fmtNumber } from '../data/stats';
 
 const artists = (await getCollection('artists')).sort((a, b) => a.data.order - b.data.order);
-const sunlive = (await getCollection('sunlive')).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
-const cosmic = await getCollection('cosmic');
-const events = await getCollection('events');
+const sunlive = (await getCollection('sunlive')).sort((a, b) => b.data.edition - a.data.edition);
+const cosmic = (await getCollection('cosmic')).sort((a, b) => a.data.edition - b.data.edition);
+const { totalViews, uniqueArtists } = sunliveStats(sunlive);
 
 const stats = [
-  { value: String(sunlive.length), label: 'Éditions Sunlive' },
-  { value: String(cosmic.length), label: 'Éditions Cosmic' },
-  { value: String(artists.length), label: 'Artistes accompagnés' },
-  { value: String(sunlive.length + cosmic.length + events.length), label: 'Événements produits' },
+  { value: String(sunlive.length), label: 'Émissions SunLive' },
+  { value: fmtNumber(totalViews), label: 'Vues sur YouTube' },
+  { value: String(uniqueArtists), label: 'Artistes reçus sur le plateau' },
+  { value: String(cosmic.length), label: 'Éditions du Cosmic' },
   ...manualStats,
-].filter((s) => s.value !== '—');
+].filter((s) => s.value !== '—' && s.value !== '0');
 
 const featured = artists.filter((a) => a.data.featured).slice(0, 4);
+const [latest, ...others] = sunlive;
 
 const pillars = [
   {
-    n: 'I',
+    n: '01',
     title: 'Production',
-    text: "Enregistrement, mixage, mastering : nous produisons les projets de nos artistes avec l'exigence d'un studio professionnel.",
+    text: 'Enregistrement, mixage, mastering : nous produisons les projets de nos artistes avec une exigence de studio professionnel.',
   },
   {
-    n: 'II',
+    n: '02',
     title: 'Accompagnement',
     text: "Une dizaine d'artistes suivis gratuitement : direction artistique, image, scène, stratégie de sortie.",
   },
   {
-    n: 'III',
+    n: '03',
     title: 'Live',
-    text: 'Le Sunline diffuse ses artistes : émission Sunlive sur YouTube et Twitch, concours Cosmic, showcases et concerts.',
+    text: "Le SunLive sur YouTube et Twitch, le Cosmic, des showcases : nous donnons de la scène et de l'audience à nos artistes.",
   },
 ];
 ---
 <BaseLayout>
   <!-- HERO -->
   <section class="hero">
-    <div class="sun" aria-hidden="true"></div>
+    <div class="hero-bg" aria-hidden="true">
+      {sunlive.slice(0, 3).map((e) => <img src={e.data.cover} alt="" />)}
+    </div>
     <div class="hero-inner container">
-      <div class="hero-mark reveal"><Monogram size={168} /></div>
-      <p class="eyebrow centered reveal">Association · Label · Live</p>
-      <h1 class="reveal">Le <em>Sunline</em></h1>
+      <div class="hero-mark reveal"><SunLogo size={150} /></div>
+      <h1 class="reveal">Le Sunline</h1>
+      <p class="eyebrow centered reveal">Studio · Label associatif · Live</p>
       <p class="hero-lead reveal">
-        Nous produisons, accompagnons et faisons briller les artistes de demain —
-        avec l'exigence d'une maison de qualité, et gratuitement.
+        Nous produisons, accompagnons et mettons en lumière les artistes de demain. Gratuitement.
       </p>
       <div class="hero-actions reveal">
-        <a class="btn btn--plein" href="/association/">Découvrir l'association</a>
-        <a class="btn" href="/sunlive/">Regarder le Sunlive</a>
+        <a class="btn btn--plein" href="/sunlive/">Voir les SunLive</a>
+        <a class="btn" href="/projet-studio/">Notre projet de studio</a>
       </div>
     </div>
-    <a href="#manifeste" class="scroll" aria-label="Défiler vers le contenu"><span></span></a>
   </section>
 
-  <!-- MANIFESTE -->
-  <section class="section section--ivoire" id="manifeste">
-    <div class="container manifesto">
-      <span class="eyebrow centered reveal">Notre maison</span>
-      <p class="quote reveal">
-        « Offrir à chaque artiste un son <em>d'exception</em>, quels que soient ses moyens. »
-      </p>
-      <div class="pillars grid">
+  <!-- SUNLIVE : MUR PHOTO -->
+  <section class="section sunlive-wall">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow reveal">L'émission</span>
+          <h2 class="reveal">Sun<em>Live</em></h2>
+          <p class="lead reveal">
+            Notre émission rap : des artistes réunis autour des micros, en direct sur Twitch puis sur YouTube.
+            {sunlive.length} éditions, {uniqueArtists} artistes passés sur le plateau.
+          </p>
+        </div>
+        <a class="link-arrow reveal" href="/sunlive/">Toutes les éditions <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="wall">
         {
-          pillars.map((p) => (
-            <article class="pillar reveal">
-              <span class="numeral">{p.n}</span>
-              <h3>{p.title}</h3>
-              <p class="muted">{p.text}</p>
-            </article>
+          latest && (
+            <a class="tile tile--big reveal" href={`/sunlive/${latest.id}/`}>
+              <Visual src={latest.data.cover} alt={latest.data.title} ratio="16/9" eager />
+              <div class="cap">
+                <span>Dernière édition</span>
+                <strong>{latest.data.title}</strong>
+              </div>
+            </a>
+          )
+        }
+        {
+          others.map((e) => (
+            <a class="tile reveal" href={`/sunlive/${e.id}/`}>
+              <Visual src={e.data.cover} alt={e.data.title} ratio="16/9" />
+              <div class="cap">
+                <strong>{e.data.title}</strong>
+                {e.data.views && <span>{fmtNumber(e.data.views)} vues</span>}
+              </div>
+            </a>
           ))
         }
       </div>
@@ -81,18 +103,18 @@ const pillars = [
   </section>
 
   <!-- CHIFFRES -->
-  <section class="section stats-section">
+  <section class="section section--clair">
     <div class="container">
       <div class="section-head centered">
         <span class="eyebrow centered reveal">En chiffres</span>
-        <h2 class="reveal">Un engagement <em class="serif-italic gold">mesurable</em></h2>
+        <h2 class="reveal">Ce qu'on a <em>construit</em></h2>
       </div>
       <dl class="stats">
         {
           stats.map((s) => (
             <div class="stat reveal">
               <dt>{s.label}</dt>
-              <dd class="gold">{s.value}</dd>
+              <dd>{s.value}</dd>
             </div>
           ))
         }
@@ -100,29 +122,18 @@ const pillars = [
     </div>
   </section>
 
-  <!-- SUNLIVE -->
-  <section class="section section--noir-2">
+  <!-- CE QUE NOUS FAISONS -->
+  <section class="section">
     <div class="container">
-      <div class="section-head">
-        <div>
-          <span class="eyebrow reveal">L'émission</span>
-          <h2 class="reveal">Sunlive</h2>
-          <p class="lead reveal">Notre émission musicale, diffusée en direct sur Twitch puis sur YouTube. Chaque édition, des artistes sur le plateau.</p>
-        </div>
-        <a class="link-arrow reveal" href="/sunlive/">Toutes les éditions <span aria-hidden="true">→</span></a>
-      </div>
-      <div class="grid grid--3">
+      <span class="eyebrow reveal">Ce que nous faisons</span>
+      <div class="pillars grid">
         {
-          sunlive.slice(0, 3).map((e) => (
-            <EditionCard
-              href={`/sunlive/${e.id}/`}
-              kicker={`Édition ${e.data.edition}`}
-              title={e.data.title}
-              summary={e.data.summary}
-              date={e.data.date}
-              cover={e.data.cover}
-              youtubeId={e.data.youtubeId}
-            />
+          pillars.map((p) => (
+            <article class="pillar reveal">
+              <span class="numeral">{p.n}</span>
+              <h3>{p.title}</h3>
+              <p>{p.text}</p>
+            </article>
           ))
         }
       </div>
@@ -130,7 +141,7 @@ const pillars = [
   </section>
 
   <!-- COSMIC -->
-  <section class="section cosmic-band">
+  <section class="section section--noir-2">
     <div class="container cosmic-inner">
       <div>
         <span class="eyebrow reveal">L'événement</span>
@@ -143,48 +154,54 @@ const pillars = [
       </div>
       <ol class="cosmic-list">
         {
-          cosmic
-            .sort((a, b) => a.data.edition - b.data.edition)
-            .map((c) => (
-              <li class="reveal">
-                <a href={`/cosmic/${c.id}/`}>
-                  <span class="num">{String(c.data.edition).padStart(2, '0')}</span>
-                  <span class="t">{c.data.title}</span>
-                  <span class="y">{c.data.date.getFullYear()}</span>
-                </a>
-              </li>
-            ))
+          cosmic.map((c) => (
+            <li class="reveal">
+              <a href={`/cosmic/${c.id}/`}>
+                <span class="num">{String(c.data.edition).padStart(2, '0')}</span>
+                <span class="t">{c.data.title}</span>
+                <span class="y">{c.data.date.getFullYear()}</span>
+              </a>
+            </li>
+          ))
         }
       </ol>
     </div>
   </section>
 
   <!-- ARTISTES -->
-  <section class="section">
-    <div class="container">
-      <div class="section-head">
-        <div>
-          <span class="eyebrow reveal">Ils sont accompagnés</span>
-          <h2 class="reveal">Nos artistes</h2>
+  {
+    featured.length > 0 && (
+      <section class="section">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <span class="eyebrow reveal">Ils sont accompagnés</span>
+              <h2 class="reveal">Nos artistes</h2>
+            </div>
+            <a class="link-arrow reveal" href="/artistes/">
+              Tous les artistes <span aria-hidden="true">→</span>
+            </a>
+          </div>
+          <div class="grid grid--4">
+            {featured.map((a) => (
+              <ArtistCard artist={a} />
+            ))}
+          </div>
         </div>
-        <a class="link-arrow reveal" href="/artistes/">Tous les artistes <span aria-hidden="true">→</span></a>
-      </div>
-      <div class="grid grid--4">
-        {featured.map((a) => <ArtistCard artist={a} />)}
-      </div>
-    </div>
-  </section>
+      </section>
+    )
+  }
 
   <!-- PROJET -->
-  <section class="section section--ivoire project">
+  <section class="section section--clair project">
     <div class="container narrow center">
       <span class="eyebrow centered reveal">La suite</span>
-      <h2 class="reveal">Un studio associatif,<br /><em class="serif-italic">ouvert à tous</em></h2>
+      <h2 class="reveal">Un studio associatif <em>ouvert à tous</em></h2>
       <p class="lead reveal" style="margin-inline:auto">
         Nous recherchons un local pour ouvrir notre studio et accueillir les membres de l'association :
-        enregistrement, ateliers, transmission. Découvrez notre projet.
+        enregistrement, ateliers, transmission.
       </p>
-      <a class="btn reveal" href="/projet-studio/">Voir le projet de studio</a>
+      <a class="btn reveal" href="/projet-studio/">Découvrir le projet</a>
     </div>
   </section>
 </BaseLayout>
@@ -198,41 +215,48 @@ const pillars = [
     place-items: center;
     overflow: hidden;
     text-align: center;
-    padding: 8rem 0 6rem;
+    padding: 8rem 0 5rem;
   }
-  .sun {
+  .hero-bg {
     position: absolute;
-    left: 50%;
-    top: 44%;
-    width: min(120vw, 1100px);
-    aspect-ratio: 1;
-    transform: translate(-50%, -50%);
-    background: radial-gradient(
-      circle,
-      rgba(227, 199, 122, 0.22) 0%,
-      rgba(201, 162, 75, 0.1) 28%,
-      rgba(11, 11, 11, 0) 62%
-    );
-    animation: breathe 9s ease-in-out infinite;
+    inset: 0;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
   }
-  @keyframes breathe {
-    50% {
-      transform: translate(-50%, -50%) scale(1.06);
-      opacity: 0.85;
+  .hero-bg img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: grayscale(1) contrast(1.1);
+    opacity: 0.32;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 55% 60% at 50% 48%, rgba(10, 10, 10, 0.92), rgba(10, 10, 10, 0.55) 70%),
+      linear-gradient(180deg, rgba(10, 10, 10, 0.5), transparent 30%, transparent 70%, var(--noir));
+  }
+  @media (max-width: 760px) {
+    .hero-bg {
+      grid-template-columns: 1fr;
+      grid-template-rows: repeat(3, 1fr);
     }
   }
   .hero-inner {
     position: relative;
+    z-index: 1;
   }
   .hero-mark {
     display: flex;
     justify-content: center;
-    margin-bottom: 2.2rem;
+    margin-bottom: 2rem;
   }
   .hero-mark :global(svg) {
-    width: clamp(120px, 16vw, 168px);
+    width: clamp(110px, 13vw, 150px);
     height: auto;
-    animation: spin 120s linear infinite;
+    animation: spin 160s linear infinite;
   }
   @keyframes spin {
     to {
@@ -240,22 +264,15 @@ const pillars = [
     }
   }
   .hero h1 {
-    font-size: clamp(3.6rem, 11vw, 8.5rem);
-    letter-spacing: 0.04em;
-    margin-bottom: 1.6rem;
-  }
-  .hero h1 em {
-    font-style: italic;
-    background: var(--or-degrade);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
+    font-size: clamp(2.6rem, 9vw, 7.5rem);
+    letter-spacing: 0.02em;
+    margin-bottom: 1.4rem;
   }
   .hero-lead {
-    max-width: 36rem;
-    margin: 0 auto 2.8rem;
-    color: var(--taupe-clair);
-    font-size: clamp(1rem, 1.4vw, 1.15rem);
+    max-width: 32rem;
+    margin: 0 auto 2.6rem;
+    color: var(--gris-clair);
+    font-size: clamp(1rem, 1.3vw, 1.12rem);
   }
   .hero-actions {
     display: flex;
@@ -263,63 +280,66 @@ const pillars = [
     justify-content: center;
     flex-wrap: wrap;
   }
-  .scroll {
-    position: absolute;
-    bottom: 2rem;
-    left: 50%;
-    width: 1px;
-    height: 56px;
-    background: rgba(201, 162, 75, 0.25);
-    overflow: hidden;
-  }
-  .scroll span {
-    position: absolute;
-    left: 0;
-    width: 1px;
-    height: 20px;
-    background: var(--or-clair);
-    animation: drop 2.4s var(--ease) infinite;
-  }
-  @keyframes drop {
-    from {
-      top: -20px;
-    }
-    to {
-      top: 56px;
-    }
-  }
 
-  /* MANIFESTE */
-  .manifesto {
-    text-align: center;
+  /* MUR SUNLIVE */
+  .wall {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: clamp(0.75rem, 1.5vw, 1.25rem);
   }
-  .quote {
-    font-family: var(--serif);
-    font-size: clamp(1.8rem, 4vw, 3.1rem);
-    font-weight: 300;
-    line-height: 1.25;
-    max-width: 22ch;
-    margin: 0 auto clamp(3.5rem, 7vw, 6rem);
+  .tile {
+    position: relative;
+    display: block;
+    grid-column: span 2;
   }
-  .quote em {
-    color: var(--or-fonce);
+  .tile--big {
+    grid-column: 1 / -1;
   }
-  .pillars {
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
-    text-align: left;
+  @media (min-width: 900px) {
+    .tile {
+      grid-column: span 1;
+    }
+    .tile--big {
+      grid-column: span 4;
+    }
   }
-  .pillar {
-    border-top: 1px solid rgba(11, 11, 11, 0.18);
-    padding-top: 2rem;
+  @media (max-width: 560px) {
+    .tile {
+      grid-column: 1 / -1;
+    }
   }
-  .numeral {
-    font-family: var(--serif);
-    font-style: italic;
-    font-size: 1.1rem;
-    color: var(--or-fonce);
+  .cap {
+    position: absolute;
+    inset: auto 0 0 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 1rem;
+    padding: 2.5rem 1rem 0.9rem;
+    background: linear-gradient(0deg, rgba(10, 10, 10, 0.85), transparent);
+    font-stretch: 125%;
+    text-transform: uppercase;
   }
-  .pillar h3 {
-    margin-top: 0.6rem;
+  .cap strong {
+    font-weight: 700;
+    font-size: 0.85rem;
+    letter-spacing: 0.04em;
+  }
+  .cap span {
+    font-size: 0.6rem;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    color: var(--gris-clair);
+  }
+  .tile--big .cap {
+    padding: 4rem clamp(1.2rem, 3vw, 2.5rem) clamp(1.2rem, 3vw, 2.2rem);
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.4rem;
+  }
+  .tile--big .cap strong {
+    font-size: clamp(1.6rem, 4vw, 3.4rem);
+    line-height: 1;
   }
 
   /* CHIFFRES */
@@ -327,37 +347,57 @@ const pillars = [
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
     margin: 0;
-    border-top: 1px solid rgba(201, 162, 75, 0.2);
+    border-top: 1px solid rgba(10, 10, 10, 0.15);
   }
   .stat {
     display: flex;
     flex-direction: column-reverse;
     align-items: center;
-    padding: 2.8rem 1rem;
-    border-bottom: 1px solid rgba(201, 162, 75, 0.2);
+    padding: 2.6rem 1rem;
+    border-bottom: 1px solid rgba(10, 10, 10, 0.15);
     text-align: center;
   }
   .stat dd {
     margin: 0;
-    font-family: var(--serif);
-    font-size: clamp(3.5rem, 7vw, 5.5rem);
-    font-weight: 300;
+    font-family: var(--display);
+    font-stretch: 125%;
+    font-weight: 800;
+    font-size: clamp(2.6rem, 5vw, 4rem);
     line-height: 1;
   }
   .stat dt {
     margin-top: 1rem;
-    font-size: 0.68rem;
-    letter-spacing: 0.28em;
+    font-stretch: 125%;
+    font-size: 0.62rem;
+    font-weight: 600;
+    letter-spacing: 0.22em;
     text-transform: uppercase;
-    color: var(--taupe-clair);
+    color: #55554f;
+  }
+
+  /* PILIERS */
+  .pillars {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  }
+  .pillar {
+    border-top: 1px solid rgba(255, 255, 255, 0.18);
+    padding-top: 1.8rem;
+  }
+  .numeral {
+    font-stretch: 125%;
+    font-weight: 700;
+    font-size: 0.8rem;
+    color: var(--gris);
+  }
+  .pillar h3 {
+    margin-top: 0.8rem;
+    font-size: clamp(1.4rem, 2.2vw, 1.9rem);
+  }
+  .pillar p {
+    color: var(--gris-clair);
   }
 
   /* COSMIC */
-  .cosmic-band {
-    background:
-      radial-gradient(ellipse 50% 80% at 100% 50%, rgba(201, 162, 75, 0.12), transparent 70%),
-      var(--noir);
-  }
   .cosmic-inner {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr));
@@ -374,40 +414,40 @@ const pillars = [
   }
   .cosmic-list a {
     display: grid;
-    grid-template-columns: 4rem 1fr auto;
+    grid-template-columns: 3.5rem 1fr auto;
     align-items: baseline;
-    padding: 1.7rem 0;
-    border-bottom: 1px solid rgba(201, 162, 75, 0.2);
+    padding: 1.6rem 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.16);
     transition: padding 0.5s var(--ease);
   }
   .cosmic-list li:first-child a {
-    border-top: 1px solid rgba(201, 162, 75, 0.2);
+    border-top: 1px solid rgba(255, 255, 255, 0.16);
   }
   .cosmic-list a:hover {
     padding-left: 1rem;
   }
   .num {
-    font-family: var(--serif);
-    font-style: italic;
-    color: var(--or);
-    font-size: 1.2rem;
+    font-stretch: 125%;
+    font-weight: 600;
+    color: var(--gris);
+    font-size: 0.8rem;
   }
   .t {
-    font-family: var(--serif);
-    font-size: clamp(1.6rem, 3vw, 2.3rem);
+    font-family: var(--display);
+    font-stretch: 125%;
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: clamp(1.4rem, 2.6vw, 2rem);
   }
   .y {
     font-size: 0.7rem;
-    letter-spacing: 0.24em;
-    color: var(--taupe);
+    letter-spacing: 0.2em;
+    color: var(--gris);
   }
 
   /* PROJET */
   .center {
     text-align: center;
-  }
-  .project h2 em {
-    color: var(--or-fonce);
   }
   .project .lead {
     margin-bottom: 2.6rem;

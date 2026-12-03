@@ -1,18 +1,11 @@
 ---
-title: "Sunlive #2"
+title: "SunLive #2"
 edition: 2
-date: 2025-04-15
-summary: "Résumé de l'édition #2 en une ou deux phrases — à remplacer."
-twitchUrl: "https://www.twitch.tv/"
-artists:
-  - artiste-exemple-2
-  - artiste-exemple-3
-guests:
-  - "Invité exemple"
+summary: "Deuxième édition du SunLive, avec neuf artistes sur le plateau."
+cover: "/images/sunlive/sunlive-2.jpg"
+youtubeId: "YEhzRaVIAe4"
+views: 4937
+guests: ["Artemis", "DimsenPersonne", "Toothpick", "Nube", "Fluo", "L' as K", "Ange", "Nausicaa226", "Mamba"]
 ---
 
-Article de l'édition — **texte d'exemple à remplacer** par ton article. Présentation de l'émission, ambiance du live, temps forts, artistes passés sur le plateau.
-
-## Les artistes de l'édition
-
-Quelques mots sur chaque artiste, leur prestation, les morceaux joués.
+*Article de l'édition à venir.*

@@ -3,7 +3,7 @@
  * Affiche une photo si elle existe, sinon un visuel de remplacement élégant
  * (fond noir, halo doré, monogramme) en attendant les vraies photos.
  */
-import Monogram from './Monogram.astro';
+import SunLogo from './SunLogo.astro';
 interface Props {
   src?: string;
   alt: string;
@@ -19,7 +19,7 @@ const { src, alt, ratio = '4/5', label, eager = false } = Astro.props;
       <img src={src} alt={alt} loading={eager ? 'eager' : 'lazy'} decoding="async" />
     ) : (
       <div class="placeholder" aria-label={alt} role="img">
-        <Monogram size="34%" rays={false} />
+        <SunLogo size="30%" color="#8a8a88" />
         {label && <span>{label}</span>}
       </div>
     )
@@ -36,7 +36,7 @@ const { src, alt, ratio = '4/5', label, eager = false } = Astro.props;
     width: 100%;
     height: 100%;
     object-fit: cover;
-    filter: saturate(0.85) contrast(1.05);
+    filter: grayscale(1) contrast(1.06) brightness(0.92);
     transition:
       transform 1.4s var(--ease),
       filter 1.4s var(--ease);
@@ -50,21 +50,21 @@ const { src, alt, ratio = '4/5', label, eager = false } = Astro.props;
     justify-content: center;
     gap: 1rem;
     background:
-      radial-gradient(circle at 50% 42%, rgba(201, 162, 75, 0.16), transparent 60%),
-      linear-gradient(160deg, #1d1b19, #0b0b0b);
+      radial-gradient(circle at 50% 42%, rgba(255, 255, 255, 0.07), transparent 60%),
+      linear-gradient(160deg, #1a1a1a, #0a0a0a);
     transition: transform 1.4s var(--ease);
   }
   .placeholder span {
     font-size: 0.62rem;
     letter-spacing: 0.3em;
     text-transform: uppercase;
-    color: var(--taupe);
+    color: var(--gris);
   }
   :global(a:hover) .visual img,
   :global(a:hover) .visual .placeholder {
     transform: scale(1.04);
   }
   :global(a:hover) .visual img {
-    filter: saturate(1) contrast(1.05);
+    filter: grayscale(1) contrast(1.06) brightness(1);
   }
 </style>

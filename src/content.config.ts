@@ -34,10 +34,11 @@ const sunlive = defineCollection({
   schema: z.object({
     title: z.string(),
     edition: z.number(),
-    date: z.coerce.date(),
+    date: z.coerce.date().optional(), // date de diffusion (à compléter)
     summary: z.string(),
     cover: z.string().optional(),
     youtubeId: z.string().optional(),
+    views: z.number().optional(), // vues YouTube (relevé manuel)
     twitchUrl: z.string().url().optional(),
     artists: z.array(reference('artists')).default([]),
     guests: z.array(z.string()).default([]), // invités non accompagnés par l'asso

@@ -8,8 +8,8 @@ const items = [
   ...(await getCollection('events')).map((e) => ({
     date: e.data.date, title: e.data.title, kind: e.data.category, place: e.data.location, summary: e.data.summary, href: e.data.link,
   })),
-  ...(await getCollection('sunlive')).map((e) => ({
-    date: e.data.date, title: e.data.title, kind: 'Émission Sunlive', place: 'Twitch · YouTube', summary: e.data.summary, href: `/sunlive/${e.id}/`,
+  ...(await getCollection('sunlive', (e) => !!e.data.date)).map((e) => ({
+    date: e.data.date!, title: e.data.title, kind: 'Émission Sunlive', place: 'Twitch · YouTube', summary: e.data.summary, href: `/sunlive/${e.id}/`,
   })),
   ...(await getCollection('cosmic')).map((e) => ({
     date: e.data.date, title: e.data.title, kind: 'Cosmic', place: e.data.location, summary: e.data.summary, href: `/cosmic/${e.id}/`,
@@ -71,14 +71,14 @@ const groups = [
     list-style: none;
     padding: 0;
     margin: 0;
-    border-top: 1px solid rgba(201, 162, 75, 0.2);
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
   }
   .row {
     display: grid;
     grid-template-columns: 8rem 1fr 2rem;
     gap: 2rem;
     padding: 2.2rem 0;
-    border-bottom: 1px solid rgba(201, 162, 75, 0.2);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
     align-items: start;
   }
   time {
@@ -86,23 +86,24 @@ const groups = [
     flex-direction: column;
   }
   .day {
-    font-family: var(--serif);
+    font-family: var(--display);
+    font-stretch: 125%;
     font-size: 3rem;
     line-height: 1;
-    color: var(--or-clair);
+    color: var(--accent);
   }
   .month {
     font-size: 0.66rem;
     letter-spacing: 0.22em;
     text-transform: uppercase;
-    color: var(--taupe);
+    color: var(--gris);
     margin-top: 0.4rem;
   }
   .kind {
     font-size: 0.64rem;
     letter-spacing: 0.24em;
     text-transform: uppercase;
-    color: var(--or);
+    color: var(--accent);
   }
   h3 {
     margin: 0.4rem 0 0.5rem;
@@ -113,13 +114,13 @@ const groups = [
     max-width: 44rem;
   }
   .arrow {
-    color: var(--or);
+    color: var(--accent);
     font-size: 1.3rem;
     align-self: center;
     transition: transform 0.4s var(--ease);
   }
   a.row:hover h3 {
-    color: var(--or-clair);
+    color: var(--accent);
   }
   a.row:hover .arrow {
     transform: translateX(6px);

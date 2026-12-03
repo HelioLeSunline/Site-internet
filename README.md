@@ -1,6 +1,6 @@
 # lesunline.fr — site de l'association Le Sunline
 
-Site statique construit avec [Astro](https://astro.build). Charte : noir · ivoire · or soleil.
+Site statique construit avec [Astro](https://astro.build). Charte : noir & blanc, photo, logo soleil en traits fins.
 
 ## Lancer en local
 

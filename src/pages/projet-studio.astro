@@ -3,6 +3,7 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
 import { site } from '../data/site';
+import { sunliveStats, fmtNumber } from '../data/stats';
 
 const [artists, sunlive, cosmic, events] = await Promise.all([
   getCollection('artists'),
@@ -10,16 +11,18 @@ const [artists, sunlive, cosmic, events] = await Promise.all([
   getCollection('cosmic'),
   getCollection('events'),
 ]);
+const { totalViews, uniqueArtists } = sunliveStats(sunlive);
 const proofs = [
-  { v: artists.length, l: 'artistes accompagnés gratuitement' },
-  { v: sunlive.length, l: 'émissions Sunlive diffusées' },
-  { v: cosmic.length, l: 'éditions du Cosmic organisées' },
-  { v: sunlive.length + cosmic.length + events.length, l: 'événements produits au total' },
+  { v: String(sunlive.length), l: 'émissions SunLive diffusées' },
+  { v: fmtNumber(totalViews), l: 'vues sur YouTube' },
+  { v: String(uniqueArtists), l: 'artistes reçus sur le plateau du SunLive' },
+  { v: String(cosmic.length), l: 'éditions du Cosmic organisées' },
+  { v: '10', l: 'artistes accompagnés gratuitement' }, // À CONFIRMER
 ];
 const uses = [
   { t: 'Studio d’enregistrement', d: 'Enregistrement, mixage et mastering des projets des artistes accompagnés et des membres.' },
   { t: 'Ateliers & transmission', d: 'Initiation à l’écriture, au beatmaking, à la prise de son et au mixage, pour les jeunes du quartier.' },
-  { t: 'Plateau Sunlive', d: 'Un lieu fixe pour tourner et diffuser l’émission en direct, et accueillir du public.' },
+  { t: 'Plateau SunLive', d: 'Un lieu fixe pour tourner et diffuser l’émission en direct, et accueillir du public.' },
   { t: 'Lieu de rencontre', d: 'Accueillir les adhérents, créer du lien entre artistes, organiser des sessions ouvertes.' },
 ];
 const needs = [
@@ -43,7 +46,7 @@ const needs = [
     </div>
   </PageHero>
 
-  <section class="section section--ivoire" id="bilan">
+  <section class="section section--clair" id="bilan">
     <div class="container">
       <div class="section-head centered">
         <span class="eyebrow centered">Ce que nous avons déjà accompli</span>
@@ -59,9 +62,9 @@ const needs = [
         ))}
       </dl>
       <p class="center links">
-        <a class="link-arrow" href="/sunlive/" style="color:var(--or-fonce)">Les émissions →</a>
-        <a class="link-arrow" href="/cosmic/" style="color:var(--or-fonce)">Le Cosmic →</a>
-        <a class="link-arrow" href="/artistes/" style="color:var(--or-fonce)">Les artistes →</a>
+        <a class="link-arrow" href="/sunlive/" style="color:var(--encre)">Les SunLive →</a>
+        <a class="link-arrow" href="/cosmic/" style="color:var(--encre)">Le Cosmic →</a>
+        <a class="link-arrow" href="/artistes/" style="color:var(--encre)">Les artistes →</a>
       </p>
     </div>
   </section>
@@ -127,11 +130,12 @@ const needs = [
   }
   .proofs dd {
     margin: 0;
-    font-family: var(--serif);
+    font-family: var(--display);
+    font-stretch: 125%;
     font-weight: 300;
     font-size: clamp(3.5rem, 7vw, 5rem);
     line-height: 1;
-    color: var(--or-fonce);
+    color: var(--encre);
   }
   .proofs dt {
     margin-top: 0.8rem;
@@ -151,13 +155,14 @@ const needs = [
     flex-wrap: wrap;
   }
   .uses article {
-    border-top: 1px solid rgba(201, 162, 75, 0.25);
+    border-top: 1px solid rgba(255, 255, 255, 0.25);
     padding-top: 2rem;
   }
   .n {
-    font-family: var(--serif);
-    font-style: italic;
-    color: var(--or);
+    font-family: var(--display);
+    font-stretch: 125%;
+    font-weight: 700;
+    color: var(--accent);
   }
   .needs {
     list-style: none;
@@ -165,18 +170,19 @@ const needs = [
     margin: 2rem 0 2.5rem;
   }
   .needs li {
-    font-family: var(--serif);
+    font-family: var(--display);
+    font-stretch: 125%;
     font-size: 1.45rem;
     line-height: 1.4;
     padding: 1.2rem 0 1.2rem 2.4rem;
-    border-bottom: 1px solid rgba(201, 162, 75, 0.2);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
     position: relative;
   }
   .needs li::before {
     content: '✦';
     position: absolute;
     left: 0;
-    color: var(--or);
+    color: var(--accent);
     font-size: 0.9rem;
     top: 1.55rem;
   }

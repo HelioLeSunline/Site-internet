@@ -7,9 +7,9 @@ export const site = {
   email: 'contact@lesunline.fr', // À CONFIRMER
   city: 'Ville à préciser', // À COMPLÉTER
   socials: {
-    youtube: 'https://www.youtube.com/', // À COMPLÉTER
+    youtube: 'https://www.youtube.com/@sunline.studio',
     twitch: 'https://www.twitch.tv/', // À COMPLÉTER
-    instagram: 'https://www.instagram.com/', // À COMPLÉTER
+    instagram: 'https://www.instagram.com/sunline.studio/',
   },
   // Formulaire de contact : créer un formulaire gratuit sur formspree.io et coller l'URL ici
   formEndpoint: '',
@@ -17,6 +17,6 @@ export const site = {
 
 // Chiffres déclaratifs (vues, abonnés…) — les compteurs d'éditions/artistes sont calculés automatiquement.
 export const manualStats = [
-  { value: '—', label: 'Vues cumulées' }, // À COMPLÉTER
+  { value: '10', label: 'Artistes accompagnés gratuitement' }, // À CONFIRMER
   { value: '—', label: 'Spectateurs en événement' }, // À COMPLÉTER
 ];

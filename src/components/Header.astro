@@ -1,5 +1,5 @@
 ---
-import Monogram from './Monogram.astro';
+import SunLogo from './SunLogo.astro';
 const nav = [
   { href: '/association/', label: "L'association" },
   { href: '/sunlive/', label: 'Sunlive' },
@@ -12,7 +12,7 @@ const path = Astro.url.pathname;
 <header class="site-header" data-header>
   <div class="inner">
     <a href="/" class="brand" aria-label="Le Sunline — accueil">
-      <Monogram size={44} rays={true} />
+      <SunLogo size={44} />
       <span class="wordmark">Le Sunline</span>
     </a>
     <nav aria-label="Navigation principale">
@@ -63,7 +63,7 @@ const path = Astro.url.pathname;
     background: rgba(11, 11, 11, 0.86);
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
-    border-color: rgba(201, 162, 75, 0.15);
+    border-color: rgba(255, 255, 255, 0.15);
   }
   .inner {
     max-width: 1440px;
@@ -80,7 +80,8 @@ const path = Astro.url.pathname;
     gap: 0.9rem;
   }
   .wordmark {
-    font-family: var(--serif);
+    font-family: var(--display);
+    font-stretch: 125%;
     font-size: 1.15rem;
     letter-spacing: 0.32em;
     text-transform: uppercase;
@@ -103,7 +104,7 @@ const path = Astro.url.pathname;
     font-weight: 400;
     letter-spacing: 0.24em;
     text-transform: uppercase;
-    color: var(--ivoire-2);
+    color: var(--blanc-2);
     position: relative;
     transition: color 0.3s;
   }
@@ -114,14 +115,14 @@ const path = Astro.url.pathname;
     right: 0;
     bottom: -6px;
     height: 1px;
-    background: var(--or);
+    background: var(--accent);
     transform: scaleX(0);
     transform-origin: right;
     transition: transform 0.5s var(--ease);
   }
   ul a:hover,
   ul a[aria-current='page'] {
-    color: var(--or-clair);
+    color: var(--accent);
   }
   ul a:hover::after,
   ul a[aria-current='page']::after {
@@ -129,15 +130,15 @@ const path = Astro.url.pathname;
     transform-origin: left;
   }
   .cta {
-    border: 1px solid var(--or);
+    border: 1px solid var(--accent);
     padding: 0.75rem 1.3rem;
-    color: var(--or-clair);
+    color: var(--accent);
     transition:
       background 0.4s,
       color 0.4s;
   }
   .cta:hover {
-    background: var(--or);
+    background: var(--accent);
     color: var(--noir);
   }
   .burger {
@@ -154,7 +155,7 @@ const path = Astro.url.pathname;
     left: 10px;
     right: 10px;
     height: 1px;
-    background: var(--or-clair);
+    background: var(--accent);
     transition: transform 0.4s var(--ease);
   }
   .burger span:first-child {
@@ -196,7 +197,8 @@ const path = Astro.url.pathname;
       gap: 1.8rem;
     }
     ul a {
-      font-family: var(--serif);
+      font-family: var(--display);
+      font-stretch: 125%;
       font-size: 1.9rem;
       letter-spacing: 0.06em;
       text-transform: none;

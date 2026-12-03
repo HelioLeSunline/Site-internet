@@ -56,9 +56,10 @@ import { site } from '../data/site';
     }
   }
   .mail {
-    font-family: var(--serif);
+    font-family: var(--display);
+    font-stretch: 125%;
     font-size: clamp(1.6rem, 3vw, 2.4rem);
-    color: var(--or-clair);
+    color: var(--accent);
   }
   ul {
     list-style: none;
@@ -70,10 +71,10 @@ import { site } from '../data/site';
     letter-spacing: 0.26em;
     text-transform: uppercase;
     line-height: 2.6;
-    color: var(--taupe-clair);
+    color: var(--gris-clair);
   }
   li a:hover {
-    color: var(--or-clair);
+    color: var(--accent);
   }
   form {
     display: grid;
@@ -85,7 +86,7 @@ import { site } from '../data/site';
     font-size: 0.66rem;
     letter-spacing: 0.26em;
     text-transform: uppercase;
-    color: var(--or);
+    color: var(--accent);
   }
   input,
   select,
@@ -94,10 +95,10 @@ import { site } from '../data/site';
     font-size: 1rem;
     letter-spacing: normal;
     text-transform: none;
-    color: var(--ivoire);
+    color: var(--blanc);
     background: transparent;
     border: 0;
-    border-bottom: 1px solid rgba(201, 162, 75, 0.35);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.35);
     padding: 0.7rem 0;
   }
   select option {
@@ -107,7 +108,7 @@ import { site } from '../data/site';
   select:focus,
   textarea:focus {
     outline: none;
-    border-color: var(--or-clair);
+    border-color: var(--accent);
   }
   form .btn {
     justify-self: start;

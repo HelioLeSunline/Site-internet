@@ -18,7 +18,7 @@ const steps = [
     title="Cosmic, <em>freestyle</em> &amp; showcase"
     lead={`Un concept imaginé et produit par Le Sunline : un concours de freestyle ouvert à tous, suivi d'un showcase. ${editions.length} éditions à ce jour.`}
   />
-  <section class="section section--ivoire">
+  <section class="section section--clair">
     <div class="container">
       <div class="grid steps">
         {
@@ -71,9 +71,10 @@ const steps = [
     padding-top: 2rem;
   }
   .n {
-    font-family: var(--serif);
-    font-style: italic;
-    color: var(--or-fonce);
+    font-family: var(--display);
+    font-stretch: 125%;
+    font-weight: 700;
+    color: var(--encre);
     font-size: 1.1rem;
   }
   .totals {
@@ -86,11 +87,12 @@ const steps = [
     text-transform: uppercase;
   }
   .totals strong {
-    font-family: var(--serif);
+    font-family: var(--display);
+    font-stretch: 125%;
     font-weight: 300;
     font-size: 3rem;
     letter-spacing: 0;
     margin-right: 0.6rem;
-    color: var(--or-fonce);
+    color: var(--encre);
   }
 </style>
