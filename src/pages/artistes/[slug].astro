@@ -1,0 +1,174 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Visual from '../../components/Visual.astro';
+
+export async function getStaticPaths() {
+  const artists = await getCollection('artists');
+  return artists.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const d = entry.data;
+
+// Apparitions : retrouvées automatiquement dans les éditions Sunlive / Cosmic / événements
+const has = (refs: { id: string }[]) => refs.some((r) => r.id === entry.id);
+const appearances = [
+  ...(await getCollection('sunlive', (e) => has(e.data.artists))).map((e) => ({
+    href: `/sunlive/${e.id}/`, kind: 'Sunlive', title: e.data.title, date: e.data.date,
+  })),
+  ...(await getCollection('cosmic', (e) => has(e.data.showcase))).map((e) => ({
+    href: `/cosmic/${e.id}/`, kind: 'Cosmic · Showcase', title: e.data.title, date: e.data.date,
+  })),
+  ...(await getCollection('events', (e) => has(e.data.artists))).map((e) => ({
+    href: '/evenements/', kind: e.data.category, title: e.data.title, date: e.data.date,
+  })),
+].sort((a, b) => b.date.valueOf() - a.date.valueOf());
+
+const linkLabels: Record<string, string> = {
+  instagram: 'Instagram', youtube: 'YouTube', spotify: 'Spotify', soundcloud: 'SoundCloud', tiktok: 'TikTok',
+};
+const links = Object.entries(d.links).filter(([, v]) => v) as [string, string][];
+const fmt = new Intl.DateTimeFormat('fr-FR', { month: 'long', year: 'numeric' });
+---
+<BaseLayout title={d.name} description={d.tagline} image={d.photo}>
+  <section class="artist">
+    <div class="container cols">
+      <div class="photo reveal">
+        <Visual src={d.photo} alt={`Portrait de ${d.name}`} ratio="3/4" label={d.name} eager />
+      </div>
+      <div class="info">
+        <a class="back" href="/artistes/">← Tous les artistes</a>
+        <span class="eyebrow reveal">{d.discipline}{d.city && ` · ${d.city}`}</span>
+        <h1 class="reveal">{d.name}</h1>
+        <p class="tagline reveal">{d.tagline}</p>
+        {d.since && <p class="since reveal">Accompagné·e par Le Sunline depuis {d.since}</p>}
+        <div class="prose reveal"><Content /></div>
+        {
+          links.length > 0 && (
+            <div class="links reveal">
+              {links.map(([k, v]) => (
+                <a class="btn" href={v} target="_blank" rel="noopener">{linkLabels[k] ?? k}</a>
+              ))}
+            </div>
+          )
+        }
+      </div>
+    </div>
+  </section>
+  {
+    appearances.length > 0 && (
+      <section class="section section--noir-2">
+        <div class="container narrow">
+          <span class="eyebrow">Avec Le Sunline</span>
+          <h2>Apparitions</h2>
+          <ul class="apps">
+            {appearances.map((a) => (
+              <li>
+                <a href={a.href}>
+                  <span class="k">{a.kind}</span>
+                  <span class="t">{a.title}</span>
+                  <span class="d">{fmt.format(a.date)}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    )
+  }
+</BaseLayout>
+<style>
+  .artist {
+    padding: clamp(8rem, 14vw, 10rem) 0 var(--section);
+    background:
+      radial-gradient(ellipse 50% 60% at 100% 0%, rgba(201, 162, 75, 0.12), transparent 70%),
+      var(--noir);
+  }
+  .cols {
+    display: grid;
+    grid-template-columns: 1fr 1.15fr;
+    gap: clamp(2.5rem, 6vw, 6rem);
+    align-items: start;
+  }
+  .photo {
+    position: sticky;
+    top: 7rem;
+  }
+  @media (max-width: 860px) {
+    .cols {
+      grid-template-columns: 1fr;
+    }
+    .photo {
+      position: static;
+    }
+  }
+  .back {
+    display: table;
+    font-size: 0.68rem;
+    letter-spacing: 0.26em;
+    text-transform: uppercase;
+    color: var(--taupe-clair);
+    margin-bottom: 2.5rem;
+  }
+  .tagline {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 1.6rem;
+    line-height: 1.35;
+    color: var(--or-clair);
+  }
+  .since {
+    font-size: 0.7rem;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--taupe);
+    margin-bottom: 2.5rem;
+  }
+  .links {
+    display: flex;
+    gap: 0.8rem;
+    flex-wrap: wrap;
+    margin-top: 2.5rem;
+  }
+  .links .btn {
+    padding: 0.8rem 1.4rem;
+  }
+  .apps {
+    list-style: none;
+    padding: 0;
+    margin: 2rem 0 0;
+  }
+  .apps a {
+    display: grid;
+    grid-template-columns: 10rem 1fr auto;
+    gap: 1rem;
+    align-items: baseline;
+    padding: 1.4rem 0;
+    border-bottom: 1px solid rgba(201, 162, 75, 0.2);
+  }
+  .apps a:hover .t {
+    color: var(--or-clair);
+  }
+  .k {
+    font-size: 0.64rem;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--or);
+  }
+  .t {
+    font-family: var(--serif);
+    font-size: 1.5rem;
+    transition: color 0.3s;
+  }
+  .d {
+    font-size: 0.8rem;
+    color: var(--taupe);
+  }
+  @media (max-width: 600px) {
+    .apps a {
+      grid-template-columns: 1fr;
+      gap: 0.2rem;
+    }
+  }
+</style>

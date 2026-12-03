@@ -1,0 +1,9 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+---
+<BaseLayout title="Page introuvable">
+  <PageHero eyebrow="Erreur 404" title="Cette page s'est <em>éclipsée</em>" lead="La page que vous cherchez n'existe pas ou a été déplacée.">
+    <a class="btn" href="/" style="margin-top:2rem">Retour à l'accueil</a>
+  </PageHero>
+</BaseLayout>

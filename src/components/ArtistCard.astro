@@ -1,0 +1,37 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Visual from './Visual.astro';
+interface Props {
+  artist: CollectionEntry<'artists'>;
+}
+const { artist } = Astro.props;
+const { name, discipline, photo, city } = artist.data;
+---
+<a class="artist-card reveal" href={`/artistes/${artist.id}/`}>
+  <Visual src={photo} alt={`Portrait de ${name}`} ratio="3/4" label={name} />
+  <div class="meta">
+    <span class="discipline">{discipline}{city && ` · ${city}`}</span>
+    <h3>{name}</h3>
+  </div>
+</a>
+<style>
+  .artist-card {
+    display: block;
+  }
+  .meta {
+    padding-top: 1.2rem;
+  }
+  .discipline {
+    font-size: 0.66rem;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--or);
+  }
+  h3 {
+    margin: 0.35rem 0 0;
+    transition: color 0.4s var(--ease);
+  }
+  .artist-card:hover h3 {
+    color: var(--or-clair);
+  }
+</style>

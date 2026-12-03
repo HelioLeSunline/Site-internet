@@ -1,0 +1,51 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ArticleHeader from '../../components/ArticleHeader.astro';
+import YouTubeEmbed from '../../components/YouTubeEmbed.astro';
+import LineUp from '../../components/LineUp.astro';
+import Gallery from '../../components/Gallery.astro';
+
+export async function getStaticPaths() {
+  const editions = await getCollection('sunlive');
+  return editions.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const d = entry.data;
+const date = new Intl.DateTimeFormat('fr-FR', { dateStyle: 'long' }).format(d.date);
+---
+<BaseLayout title={d.title} description={d.summary} image={d.cover}>
+  <ArticleHeader
+    back={{ href: '/sunlive/', label: 'Toutes les éditions' }}
+    kicker={`Sunlive · Édition ${d.edition}`}
+    title={d.title}
+    summary={d.summary}
+    cover={d.cover ?? (d.youtubeId ? `https://i.ytimg.com/vi/${d.youtubeId}/hqdefault.jpg` : undefined)}
+    facts={[
+      { label: 'Date', value: date },
+      { label: 'Artistes', value: String(d.artists.length + d.guests.length) },
+      { label: 'Diffusion', value: 'Twitch · YouTube' },
+    ]}
+  />
+  {
+    d.youtubeId && (
+      <section class="section section--noir-2" style="padding-block:4rem">
+        <div class="container narrow">
+          <YouTubeEmbed id={d.youtubeId} title={d.title} />
+        </div>
+      </section>
+    )
+  }
+  <section class="section">
+    <article class="container narrow prose">
+      <Content />
+    </article>
+  </section>
+  <section class="section section--noir-2">
+    <div class="container">
+      <LineUp refs={d.artists} guests={d.guests} title="Sur le plateau" />
+      {d.gallery.length > 0 && <div style="margin-top:5rem"><Gallery images={d.gallery} title={d.title} /></div>}
+    </div>
+  </section>
+</BaseLayout>

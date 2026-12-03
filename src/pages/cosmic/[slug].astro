@@ -1,0 +1,54 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ArticleHeader from '../../components/ArticleHeader.astro';
+import YouTubeEmbed from '../../components/YouTubeEmbed.astro';
+import LineUp from '../../components/LineUp.astro';
+import Gallery from '../../components/Gallery.astro';
+
+export async function getStaticPaths() {
+  const editions = await getCollection('cosmic');
+  return editions.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const d = entry.data;
+const date = new Intl.DateTimeFormat('fr-FR', { dateStyle: 'long' }).format(d.date);
+const facts = [
+  { label: 'Date', value: date },
+  { label: 'Lieu', value: d.location },
+  ...(d.winner ? [{ label: 'Vainqueur', value: d.winner }] : []),
+  ...(d.stats.candidats ? [{ label: 'Candidats', value: String(d.stats.candidats) }] : []),
+  ...(d.stats.spectateurs ? [{ label: 'Spectateurs', value: String(d.stats.spectateurs) }] : []),
+];
+---
+<BaseLayout title={d.title} description={d.summary} image={d.cover}>
+  <ArticleHeader
+    back={{ href: '/cosmic/', label: 'Toutes les éditions' }}
+    kicker={`Cosmic · Édition ${d.edition}`}
+    title={d.title}
+    summary={d.summary}
+    cover={d.cover}
+    facts={facts}
+  />
+  {
+    d.youtubeId && (
+      <section class="section section--noir-2" style="padding-block:4rem">
+        <div class="container narrow">
+          <YouTubeEmbed id={d.youtubeId} title={d.title} />
+        </div>
+      </section>
+    )
+  }
+  <section class="section">
+    <article class="container narrow prose">
+      <Content />
+    </article>
+  </section>
+  <section class="section section--noir-2">
+    <div class="container">
+      <LineUp refs={d.showcase} guests={d.showcaseGuests} title="Le showcase" />
+      {d.gallery.length > 0 && <div style="margin-top:5rem"><Gallery images={d.gallery} title={d.title} /></div>}
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,415 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Monogram from '../components/Monogram.astro';
+import ArtistCard from '../components/ArtistCard.astro';
+import EditionCard from '../components/EditionCard.astro';
+import { manualStats } from '../data/site';
+
+const artists = (await getCollection('artists')).sort((a, b) => a.data.order - b.data.order);
+const sunlive = (await getCollection('sunlive')).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+const cosmic = await getCollection('cosmic');
+const events = await getCollection('events');
+
+const stats = [
+  { value: String(sunlive.length), label: 'Éditions Sunlive' },
+  { value: String(cosmic.length), label: 'Éditions Cosmic' },
+  { value: String(artists.length), label: 'Artistes accompagnés' },
+  { value: String(sunlive.length + cosmic.length + events.length), label: 'Événements produits' },
+  ...manualStats,
+].filter((s) => s.value !== '—');
+
+const featured = artists.filter((a) => a.data.featured).slice(0, 4);
+
+const pillars = [
+  {
+    n: 'I',
+    title: 'Production',
+    text: "Enregistrement, mixage, mastering : nous produisons les projets de nos artistes avec l'exigence d'un studio professionnel.",
+  },
+  {
+    n: 'II',
+    title: 'Accompagnement',
+    text: "Une dizaine d'artistes suivis gratuitement : direction artistique, image, scène, stratégie de sortie.",
+  },
+  {
+    n: 'III',
+    title: 'Live',
+    text: 'Le Sunline diffuse ses artistes : émission Sunlive sur YouTube et Twitch, concours Cosmic, showcases et concerts.',
+  },
+];
+---
+<BaseLayout>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="sun" aria-hidden="true"></div>
+    <div class="hero-inner container">
+      <div class="hero-mark reveal"><Monogram size={168} /></div>
+      <p class="eyebrow centered reveal">Association · Label · Live</p>
+      <h1 class="reveal">Le <em>Sunline</em></h1>
+      <p class="hero-lead reveal">
+        Nous produisons, accompagnons et faisons briller les artistes de demain —
+        avec l'exigence d'une maison de qualité, et gratuitement.
+      </p>
+      <div class="hero-actions reveal">
+        <a class="btn btn--plein" href="/association/">Découvrir l'association</a>
+        <a class="btn" href="/sunlive/">Regarder le Sunlive</a>
+      </div>
+    </div>
+    <a href="#manifeste" class="scroll" aria-label="Défiler vers le contenu"><span></span></a>
+  </section>
+
+  <!-- MANIFESTE -->
+  <section class="section section--ivoire" id="manifeste">
+    <div class="container manifesto">
+      <span class="eyebrow centered reveal">Notre maison</span>
+      <p class="quote reveal">
+        « Offrir à chaque artiste un son <em>d'exception</em>, quels que soient ses moyens. »
+      </p>
+      <div class="pillars grid">
+        {
+          pillars.map((p) => (
+            <article class="pillar reveal">
+              <span class="numeral">{p.n}</span>
+              <h3>{p.title}</h3>
+              <p class="muted">{p.text}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- CHIFFRES -->
+  <section class="section stats-section">
+    <div class="container">
+      <div class="section-head centered">
+        <span class="eyebrow centered reveal">En chiffres</span>
+        <h2 class="reveal">Un engagement <em class="serif-italic gold">mesurable</em></h2>
+      </div>
+      <dl class="stats">
+        {
+          stats.map((s) => (
+            <div class="stat reveal">
+              <dt>{s.label}</dt>
+              <dd class="gold">{s.value}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+  </section>
+
+  <!-- SUNLIVE -->
+  <section class="section section--noir-2">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow reveal">L'émission</span>
+          <h2 class="reveal">Sunlive</h2>
+          <p class="lead reveal">Notre émission musicale, diffusée en direct sur Twitch puis sur YouTube. Chaque édition, des artistes sur le plateau.</p>
+        </div>
+        <a class="link-arrow reveal" href="/sunlive/">Toutes les éditions <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="grid grid--3">
+        {
+          sunlive.slice(0, 3).map((e) => (
+            <EditionCard
+              href={`/sunlive/${e.id}/`}
+              kicker={`Édition ${e.data.edition}`}
+              title={e.data.title}
+              summary={e.data.summary}
+              date={e.data.date}
+              cover={e.data.cover}
+              youtubeId={e.data.youtubeId}
+            />
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- COSMIC -->
+  <section class="section cosmic-band">
+    <div class="container cosmic-inner">
+      <div>
+        <span class="eyebrow reveal">L'événement</span>
+        <h2 class="reveal">Cosmic</h2>
+        <p class="lead reveal">
+          {cosmic.length} éditions d'un concept imaginé par Le Sunline : un concours de freestyle ouvert à tous,
+          suivi d'un showcase de nos artistes.
+        </p>
+        <a class="btn reveal" href="/cosmic/">Revivre le Cosmic</a>
+      </div>
+      <ol class="cosmic-list">
+        {
+          cosmic
+            .sort((a, b) => a.data.edition - b.data.edition)
+            .map((c) => (
+              <li class="reveal">
+                <a href={`/cosmic/${c.id}/`}>
+                  <span class="num">{String(c.data.edition).padStart(2, '0')}</span>
+                  <span class="t">{c.data.title}</span>
+                  <span class="y">{c.data.date.getFullYear()}</span>
+                </a>
+              </li>
+            ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <!-- ARTISTES -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow reveal">Ils sont accompagnés</span>
+          <h2 class="reveal">Nos artistes</h2>
+        </div>
+        <a class="link-arrow reveal" href="/artistes/">Tous les artistes <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="grid grid--4">
+        {featured.map((a) => <ArtistCard artist={a} />)}
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJET -->
+  <section class="section section--ivoire project">
+    <div class="container narrow center">
+      <span class="eyebrow centered reveal">La suite</span>
+      <h2 class="reveal">Un studio associatif,<br /><em class="serif-italic">ouvert à tous</em></h2>
+      <p class="lead reveal" style="margin-inline:auto">
+        Nous recherchons un local pour ouvrir notre studio et accueillir les membres de l'association :
+        enregistrement, ateliers, transmission. Découvrez notre projet.
+      </p>
+      <a class="btn reveal" href="/projet-studio/">Voir le projet de studio</a>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  /* HERO */
+  .hero {
+    position: relative;
+    min-height: 100svh;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    text-align: center;
+    padding: 8rem 0 6rem;
+  }
+  .sun {
+    position: absolute;
+    left: 50%;
+    top: 44%;
+    width: min(120vw, 1100px);
+    aspect-ratio: 1;
+    transform: translate(-50%, -50%);
+    background: radial-gradient(
+      circle,
+      rgba(227, 199, 122, 0.22) 0%,
+      rgba(201, 162, 75, 0.1) 28%,
+      rgba(11, 11, 11, 0) 62%
+    );
+    animation: breathe 9s ease-in-out infinite;
+  }
+  @keyframes breathe {
+    50% {
+      transform: translate(-50%, -50%) scale(1.06);
+      opacity: 0.85;
+    }
+  }
+  .hero-inner {
+    position: relative;
+  }
+  .hero-mark {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 2.2rem;
+  }
+  .hero-mark :global(svg) {
+    width: clamp(120px, 16vw, 168px);
+    height: auto;
+    animation: spin 120s linear infinite;
+  }
+  @keyframes spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+  .hero h1 {
+    font-size: clamp(3.6rem, 11vw, 8.5rem);
+    letter-spacing: 0.04em;
+    margin-bottom: 1.6rem;
+  }
+  .hero h1 em {
+    font-style: italic;
+    background: var(--or-degrade);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .hero-lead {
+    max-width: 36rem;
+    margin: 0 auto 2.8rem;
+    color: var(--taupe-clair);
+    font-size: clamp(1rem, 1.4vw, 1.15rem);
+  }
+  .hero-actions {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .scroll {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    width: 1px;
+    height: 56px;
+    background: rgba(201, 162, 75, 0.25);
+    overflow: hidden;
+  }
+  .scroll span {
+    position: absolute;
+    left: 0;
+    width: 1px;
+    height: 20px;
+    background: var(--or-clair);
+    animation: drop 2.4s var(--ease) infinite;
+  }
+  @keyframes drop {
+    from {
+      top: -20px;
+    }
+    to {
+      top: 56px;
+    }
+  }
+
+  /* MANIFESTE */
+  .manifesto {
+    text-align: center;
+  }
+  .quote {
+    font-family: var(--serif);
+    font-size: clamp(1.8rem, 4vw, 3.1rem);
+    font-weight: 300;
+    line-height: 1.25;
+    max-width: 22ch;
+    margin: 0 auto clamp(3.5rem, 7vw, 6rem);
+  }
+  .quote em {
+    color: var(--or-fonce);
+  }
+  .pillars {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+    text-align: left;
+  }
+  .pillar {
+    border-top: 1px solid rgba(11, 11, 11, 0.18);
+    padding-top: 2rem;
+  }
+  .numeral {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 1.1rem;
+    color: var(--or-fonce);
+  }
+  .pillar h3 {
+    margin-top: 0.6rem;
+  }
+
+  /* CHIFFRES */
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+    margin: 0;
+    border-top: 1px solid rgba(201, 162, 75, 0.2);
+  }
+  .stat {
+    display: flex;
+    flex-direction: column-reverse;
+    align-items: center;
+    padding: 2.8rem 1rem;
+    border-bottom: 1px solid rgba(201, 162, 75, 0.2);
+    text-align: center;
+  }
+  .stat dd {
+    margin: 0;
+    font-family: var(--serif);
+    font-size: clamp(3.5rem, 7vw, 5.5rem);
+    font-weight: 300;
+    line-height: 1;
+  }
+  .stat dt {
+    margin-top: 1rem;
+    font-size: 0.68rem;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--taupe-clair);
+  }
+
+  /* COSMIC */
+  .cosmic-band {
+    background:
+      radial-gradient(ellipse 50% 80% at 100% 50%, rgba(201, 162, 75, 0.12), transparent 70%),
+      var(--noir);
+  }
+  .cosmic-inner {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr));
+    gap: clamp(3rem, 8vw, 7rem);
+    align-items: center;
+  }
+  .cosmic-inner .lead {
+    margin-bottom: 2.4rem;
+  }
+  .cosmic-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .cosmic-list a {
+    display: grid;
+    grid-template-columns: 4rem 1fr auto;
+    align-items: baseline;
+    padding: 1.7rem 0;
+    border-bottom: 1px solid rgba(201, 162, 75, 0.2);
+    transition: padding 0.5s var(--ease);
+  }
+  .cosmic-list li:first-child a {
+    border-top: 1px solid rgba(201, 162, 75, 0.2);
+  }
+  .cosmic-list a:hover {
+    padding-left: 1rem;
+  }
+  .num {
+    font-family: var(--serif);
+    font-style: italic;
+    color: var(--or);
+    font-size: 1.2rem;
+  }
+  .t {
+    font-family: var(--serif);
+    font-size: clamp(1.6rem, 3vw, 2.3rem);
+  }
+  .y {
+    font-size: 0.7rem;
+    letter-spacing: 0.24em;
+    color: var(--taupe);
+  }
+
+  /* PROJET */
+  .center {
+    text-align: center;
+  }
+  .project h2 em {
+    color: var(--or-fonce);
+  }
+  .project .lead {
+    margin-bottom: 2.6rem;
+  }
+</style>

@@ -1,0 +1,63 @@
+---
+import Visual from './Visual.astro';
+interface Props {
+  href: string;
+  kicker: string;
+  title: string;
+  summary: string;
+  date: Date;
+  cover?: string;
+  youtubeId?: string;
+}
+const { href, kicker, title, summary, date, cover, youtubeId } = Astro.props;
+const img = cover ?? (youtubeId ? `https://i.ytimg.com/vi/${youtubeId}/hqdefault.jpg` : undefined);
+const fmt = new Intl.DateTimeFormat('fr-FR', { month: 'long', year: 'numeric' });
+---
+<a class="edition-card reveal" href={href}>
+  <Visual src={img} alt={title} ratio="16/10" label={title} />
+  <div class="body">
+    <div class="top">
+      <span>{kicker}</span>
+      <time datetime={date.toISOString()}>{fmt.format(date)}</time>
+    </div>
+    <h3>{title}</h3>
+    <p>{summary}</p>
+    <span class="link-arrow">Découvrir <span aria-hidden="true">→</span></span>
+  </div>
+</a>
+<style>
+  .edition-card {
+    display: flex;
+    flex-direction: column;
+    background: var(--noir-2);
+    border: 1px solid rgba(201, 162, 75, 0.12);
+    transition: border-color 0.5s var(--ease);
+    height: 100%;
+  }
+  .edition-card:hover {
+    border-color: rgba(201, 162, 75, 0.5);
+  }
+  .body {
+    padding: 1.8rem 1.8rem 2rem;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+  .top {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.64rem;
+    letter-spacing: 0.26em;
+    text-transform: uppercase;
+    color: var(--or);
+    margin-bottom: 0.9rem;
+  }
+  .top time {
+    color: var(--taupe);
+  }
+  p {
+    color: var(--taupe-clair);
+    font-size: 0.95rem;
+    flex: 1;
+  }
+</style>

@@ -1,0 +1,136 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+
+// Chronologie complète : événements + Sunlive + Cosmic
+const items = [
+  ...(await getCollection('events')).map((e) => ({
+    date: e.data.date, title: e.data.title, kind: e.data.category, place: e.data.location, summary: e.data.summary, href: e.data.link,
+  })),
+  ...(await getCollection('sunlive')).map((e) => ({
+    date: e.data.date, title: e.data.title, kind: 'Émission Sunlive', place: 'Twitch · YouTube', summary: e.data.summary, href: `/sunlive/${e.id}/`,
+  })),
+  ...(await getCollection('cosmic')).map((e) => ({
+    date: e.data.date, title: e.data.title, kind: 'Cosmic', place: e.data.location, summary: e.data.summary, href: `/cosmic/${e.id}/`,
+  })),
+].sort((a, b) => b.date.valueOf() - a.date.valueOf());
+
+const now = new Date();
+const upcoming = items.filter((i) => i.date >= now).reverse();
+const past = items.filter((i) => i.date < now);
+const day = new Intl.DateTimeFormat('fr-FR', { day: '2-digit' });
+const month = new Intl.DateTimeFormat('fr-FR', { month: 'short', year: 'numeric' });
+const groups = [
+  { title: 'À venir', list: upcoming },
+  { title: 'Historique', list: past },
+].filter((g) => g.list.length > 0);
+---
+<BaseLayout title="Événements" description="Tous les événements produits par Le Sunline : émissions, concours, concerts.">
+  <PageHero
+    eyebrow="Agenda & archives"
+    title="Nos <em>événements</em>"
+    lead="Émissions, concours, concerts, showcases : la chronologie complète de ce que Le Sunline a produit."
+  />
+  {
+    groups.map((g) => (
+      <section class="section">
+        <div class="container">
+          <div class="section-head">
+            <h2 class="reveal">{g.title}</h2>
+            <span class="muted">{g.list.length} événement{g.list.length > 1 ? 's' : ''}</span>
+          </div>
+          <ol class="timeline">
+            {g.list.map((i) => {
+              const Tag = i.href ? 'a' : 'div';
+              return (
+                <li class="reveal">
+                  <Tag class="row" href={i.href}>
+                    <time datetime={i.date.toISOString()}>
+                      <span class="day">{day.format(i.date)}</span>
+                      <span class="month">{month.format(i.date)}</span>
+                    </time>
+                    <div>
+                      <span class="kind">{i.kind} · {i.place}</span>
+                      <h3>{i.title}</h3>
+                      <p class="muted">{i.summary}</p>
+                    </div>
+                    {i.href && <span class="arrow" aria-hidden="true">→</span>}
+                  </Tag>
+                </li>
+              );
+            })}
+          </ol>
+        </div>
+      </section>
+    ))
+  }
+</BaseLayout>
+<style>
+  .timeline {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    border-top: 1px solid rgba(201, 162, 75, 0.2);
+  }
+  .row {
+    display: grid;
+    grid-template-columns: 8rem 1fr 2rem;
+    gap: 2rem;
+    padding: 2.2rem 0;
+    border-bottom: 1px solid rgba(201, 162, 75, 0.2);
+    align-items: start;
+  }
+  time {
+    display: flex;
+    flex-direction: column;
+  }
+  .day {
+    font-family: var(--serif);
+    font-size: 3rem;
+    line-height: 1;
+    color: var(--or-clair);
+  }
+  .month {
+    font-size: 0.66rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--taupe);
+    margin-top: 0.4rem;
+  }
+  .kind {
+    font-size: 0.64rem;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--or);
+  }
+  h3 {
+    margin: 0.4rem 0 0.5rem;
+    transition: color 0.3s;
+  }
+  p {
+    margin: 0;
+    max-width: 44rem;
+  }
+  .arrow {
+    color: var(--or);
+    font-size: 1.3rem;
+    align-self: center;
+    transition: transform 0.4s var(--ease);
+  }
+  a.row:hover h3 {
+    color: var(--or-clair);
+  }
+  a.row:hover .arrow {
+    transform: translateX(6px);
+  }
+  @media (max-width: 640px) {
+    .row {
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+    .arrow {
+      display: none;
+    }
+  }
+</style>

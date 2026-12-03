@@ -1,0 +1,21 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import ArtistCard from '../../components/ArtistCard.astro';
+const artists = (await getCollection('artists')).sort((a, b) => a.data.order - b.data.order);
+---
+<BaseLayout title="Artistes" description="Les artistes accompagnés gratuitement par l'association Le Sunline.">
+  <PageHero
+    eyebrow="Accompagnement"
+    title="Nos <em>artistes</em>"
+    lead={`${artists.length} artistes accompagnés gratuitement par Le Sunline : production, mixage, image, scène et diffusion.`}
+  />
+  <section class="section">
+    <div class="container">
+      <div class="grid grid--4">
+        {artists.map((a) => <ArtistCard artist={a} />)}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

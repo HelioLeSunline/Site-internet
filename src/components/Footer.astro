@@ -1,0 +1,104 @@
+---
+import Monogram from './Monogram.astro';
+import { site } from '../data/site';
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <div class="container">
+    <div class="top">
+      <div class="brand">
+        <Monogram size={72} />
+        <p class="name">Le Sunline</p>
+        <p class="muted">{site.baseline}</p>
+      </div>
+      <div class="cols">
+        <div>
+          <h4>Explorer</h4>
+          <a href="/association/">L'association</a>
+          <a href="/sunlive/">Sunlive</a>
+          <a href="/cosmic/">Cosmic</a>
+          <a href="/artistes/">Artistes</a>
+          <a href="/evenements/">Événements</a>
+        </div>
+        <div>
+          <h4>Nous suivre</h4>
+          <a href={site.socials.youtube} target="_blank" rel="noopener">YouTube</a>
+          <a href={site.socials.twitch} target="_blank" rel="noopener">Twitch</a>
+          <a href={site.socials.instagram} target="_blank" rel="noopener">Instagram</a>
+        </div>
+        <div>
+          <h4>Contact</h4>
+          <a href={`mailto:${site.email}`}>{site.email}</a>
+          <a href="/projet-studio/">Projet de studio</a>
+          <a href="/contact/">Nous écrire</a>
+        </div>
+      </div>
+    </div>
+    <div class="bottom">
+      <span>© {year} Association Le Sunline</span>
+      <span>Le luxe du son, accessible à tous.</span>
+    </div>
+  </div>
+</footer>
+<style>
+  .site-footer {
+    background: var(--noir);
+    border-top: 1px solid rgba(201, 162, 75, 0.18);
+    padding: 5rem 0 2rem;
+  }
+  .top {
+    display: flex;
+    justify-content: space-between;
+    gap: 3rem;
+    flex-wrap: wrap;
+  }
+  .name {
+    font-family: var(--serif);
+    font-size: 1.5rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    margin: 1.2rem 0 0.2rem;
+  }
+  .brand .muted {
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+  .cols {
+    display: flex;
+    gap: clamp(2.5rem, 6vw, 6rem);
+    flex-wrap: wrap;
+  }
+  h4 {
+    font-family: var(--sans);
+    font-size: 0.66rem;
+    font-weight: 500;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--or);
+    margin-bottom: 1.3rem;
+  }
+  .cols a {
+    display: block;
+    font-size: 0.9rem;
+    color: var(--taupe-clair);
+    margin-bottom: 0.6rem;
+    transition: color 0.3s;
+  }
+  .cols a:hover {
+    color: var(--or-clair);
+  }
+  .bottom {
+    margin-top: 4.5rem;
+    padding-top: 1.8rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+    font-size: 0.7rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--taupe);
+  }
+</style>

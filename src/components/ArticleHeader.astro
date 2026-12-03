@@ -1,0 +1,87 @@
+---
+import Visual from './Visual.astro';
+interface Props {
+  back: { href: string; label: string };
+  kicker: string;
+  title: string;
+  summary: string;
+  facts: { label: string; value: string }[];
+  cover?: string;
+}
+const { back, kicker, title, summary, facts, cover } = Astro.props;
+---
+<header class="article-head">
+  <div class="container">
+    <a class="back" href={back.href}>← {back.label}</a>
+    <div class="cols">
+      <div>
+        <span class="eyebrow reveal">{kicker}</span>
+        <h1 class="reveal">{title}</h1>
+        <p class="lead reveal">{summary}</p>
+        <dl class="facts reveal">
+          {
+            facts.map((f) => (
+              <div>
+                <dt>{f.label}</dt>
+                <dd>{f.value}</dd>
+              </div>
+            ))
+          }
+        </dl>
+      </div>
+      <div class="reveal">
+        <Visual src={cover} alt={title} ratio="4/5" label={title} eager />
+      </div>
+    </div>
+  </div>
+</header>
+<style>
+  .article-head {
+    padding: clamp(8.5rem, 16vw, 11rem) 0 clamp(4rem, 8vw, 6rem);
+    background:
+      radial-gradient(ellipse 50% 60% at 0% 0%, rgba(201, 162, 75, 0.12), transparent 70%),
+      var(--noir);
+  }
+  .back {
+    display: table;
+    font-size: 0.68rem;
+    letter-spacing: 0.26em;
+    text-transform: uppercase;
+    color: var(--taupe-clair);
+    margin-bottom: 3rem;
+    transition: color 0.3s;
+  }
+  .back:hover {
+    color: var(--or-clair);
+  }
+  .cols {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: clamp(2.5rem, 6vw, 6rem);
+    align-items: end;
+  }
+  @media (max-width: 860px) {
+    .cols {
+      grid-template-columns: 1fr;
+    }
+  }
+  .facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem 3rem;
+    margin: 2.5rem 0 0;
+    padding-top: 2rem;
+    border-top: 1px solid rgba(201, 162, 75, 0.2);
+  }
+  dt {
+    font-size: 0.62rem;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--or);
+  }
+  dd {
+    margin: 0.3rem 0 0;
+    font-family: var(--serif);
+    font-size: 1.35rem;
+  }
+</style>

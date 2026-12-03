@@ -1,0 +1,183 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import { site } from '../data/site';
+
+const [artists, sunlive, cosmic, events] = await Promise.all([
+  getCollection('artists'),
+  getCollection('sunlive'),
+  getCollection('cosmic'),
+  getCollection('events'),
+]);
+const proofs = [
+  { v: artists.length, l: 'artistes accompagnés gratuitement' },
+  { v: sunlive.length, l: 'émissions Sunlive diffusées' },
+  { v: cosmic.length, l: 'éditions du Cosmic organisées' },
+  { v: sunlive.length + cosmic.length + events.length, l: 'événements produits au total' },
+];
+const uses = [
+  { t: 'Studio d’enregistrement', d: 'Enregistrement, mixage et mastering des projets des artistes accompagnés et des membres.' },
+  { t: 'Ateliers & transmission', d: 'Initiation à l’écriture, au beatmaking, à la prise de son et au mixage, pour les jeunes du quartier.' },
+  { t: 'Plateau Sunlive', d: 'Un lieu fixe pour tourner et diffuser l’émission en direct, et accueillir du public.' },
+  { t: 'Lieu de rencontre', d: 'Accueillir les adhérents, créer du lien entre artistes, organiser des sessions ouvertes.' },
+];
+const needs = [
+  'Un local d’environ XX m² (à préciser), idéalement isolable phoniquement',
+  'Accès à l’électricité et à une connexion internet pour la diffusion en direct',
+  'Une convention d’occupation adaptée à une association sans but lucratif',
+];
+---
+<BaseLayout
+  title="Projet de studio associatif"
+  description="Le Sunline recherche un local pour ouvrir un studio associatif ouvert à tous. Découvrez notre projet et notre bilan."
+>
+  <PageHero
+    eyebrow="Notre projet"
+    title="Un studio <em>associatif</em>, ouvert à tous"
+    lead="Le Sunline souhaite ouvrir un studio d'enregistrement associatif pour accueillir ses membres, ses artistes et les jeunes du territoire. Nous recherchons un local auprès des collectivités."
+  >
+    <div class="actions reveal">
+      <a class="btn btn--plein" href={`mailto:${site.email}?subject=Projet%20de%20studio%20associatif`}>Nous contacter</a>
+      <a class="btn" href="#bilan">Voir notre bilan</a>
+    </div>
+  </PageHero>
+
+  <section class="section section--ivoire" id="bilan">
+    <div class="container">
+      <div class="section-head centered">
+        <span class="eyebrow centered">Ce que nous avons déjà accompli</span>
+        <h2>Sans local, et pourtant</h2>
+        <p class="lead" style="margin-inline:auto">Tout ce qui figure sur ce site a été réalisé par des bénévoles, sans lieu dédié et sans subvention.</p>
+      </div>
+      <dl class="proofs">
+        {proofs.map((p) => (
+          <div class="reveal">
+            <dd>{p.v}</dd>
+            <dt>{p.l}</dt>
+          </div>
+        ))}
+      </dl>
+      <p class="center links">
+        <a class="link-arrow" href="/sunlive/" style="color:var(--or-fonce)">Les émissions →</a>
+        <a class="link-arrow" href="/cosmic/" style="color:var(--or-fonce)">Le Cosmic →</a>
+        <a class="link-arrow" href="/artistes/" style="color:var(--or-fonce)">Les artistes →</a>
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Le futur lieu</span>
+          <h2>Ce que nous ferons du local</h2>
+        </div>
+      </div>
+      <div class="grid grid--2 uses">
+        {uses.map((u, i) => (
+          <article class="reveal">
+            <span class="n">0{i + 1}</span>
+            <h3>{u.t}</h3>
+            <p class="muted">{u.d}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--noir-2">
+    <div class="container narrow">
+      <span class="eyebrow">Notre demande</span>
+      <h2>Ce dont nous avons besoin</h2>
+      <ul class="needs">
+        {needs.map((n) => <li class="reveal">{n}</li>)}
+      </ul>
+      <p class="muted">
+        En contrepartie, Le Sunline s'engage à faire vivre le lieu : ouverture aux habitants, ateliers réguliers,
+        participation aux événements de la ville, valorisation des partenaires dans nos émissions.
+      </p>
+      <div class="actions">
+        <a class="btn btn--plein" href={`mailto:${site.email}?subject=Projet%20de%20studio%20associatif`}>Échanger avec nous</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+<style>
+  .actions {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-top: 2.5rem;
+  }
+  .proofs {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+    gap: 0;
+    margin: 0;
+    border-top: 1px solid rgba(11, 11, 11, 0.15);
+  }
+  .proofs div {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 2.6rem 1rem;
+    border-bottom: 1px solid rgba(11, 11, 11, 0.15);
+  }
+  .proofs dd {
+    margin: 0;
+    font-family: var(--serif);
+    font-weight: 300;
+    font-size: clamp(3.5rem, 7vw, 5rem);
+    line-height: 1;
+    color: var(--or-fonce);
+  }
+  .proofs dt {
+    margin-top: 0.8rem;
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    max-width: 16rem;
+  }
+  .center {
+    text-align: center;
+  }
+  .links {
+    margin-top: 3rem;
+    display: flex;
+    gap: 2.5rem;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .uses article {
+    border-top: 1px solid rgba(201, 162, 75, 0.25);
+    padding-top: 2rem;
+  }
+  .n {
+    font-family: var(--serif);
+    font-style: italic;
+    color: var(--or);
+  }
+  .needs {
+    list-style: none;
+    padding: 0;
+    margin: 2rem 0 2.5rem;
+  }
+  .needs li {
+    font-family: var(--serif);
+    font-size: 1.45rem;
+    line-height: 1.4;
+    padding: 1.2rem 0 1.2rem 2.4rem;
+    border-bottom: 1px solid rgba(201, 162, 75, 0.2);
+    position: relative;
+  }
+  .needs li::before {
+    content: '✦';
+    position: absolute;
+    left: 0;
+    color: var(--or);
+    font-size: 0.9rem;
+    top: 1.55rem;
+  }
+</style>

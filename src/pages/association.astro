@@ -1,0 +1,111 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import Visual from '../components/Visual.astro';
+const values = [
+  { t: 'Exigence', d: 'Un son professionnel pour chaque projet, sans compromis sur la qualité.' },
+  { t: 'Gratuité', d: 'Notre accompagnement est gratuit : le talent ne doit pas dépendre des moyens.' },
+  { t: 'Transmission', d: 'Apprendre, partager les savoir-faire du studio et de la scène.' },
+  { t: 'Exposition', d: 'Donner une vraie visibilité aux artistes : live, vidéo, événements.' },
+];
+// Équipe — à compléter
+const team = [
+  { name: 'Nom Prénom', role: 'Président·e · Ingénieur du son', photo: undefined },
+  { name: 'Nom Prénom', role: 'Trésorier·ère', photo: undefined },
+  { name: 'Nom Prénom', role: 'Secrétaire', photo: undefined },
+];
+---
+<BaseLayout title="L'association" description="Histoire, mission et équipe de l'association Le Sunline.">
+  <PageHero
+    eyebrow="L'association"
+    title="La maison <em>Le Sunline</em>"
+    lead="Une association qui produit, accompagne et diffuse des artistes, avec l'exigence d'un studio professionnel."
+  />
+  <section class="section">
+    <div class="container story">
+      <div class="reveal"><Visual alt="L'équipe du Sunline" ratio="4/5" label="Photo de l'équipe" /></div>
+      <div class="prose">
+        <span class="eyebrow">Notre histoire</span>
+        <h2>D'un studio à une communauté</h2>
+        <p>
+          <strong>Texte à remplacer.</strong> Raconte ici la naissance du Sunline : l'année de création, l'idée de départ,
+          les premières sessions, comment l'association s'est structurée.
+        </p>
+        <p>
+          Aujourd'hui, Le Sunline accompagne gratuitement une dizaine d'artistes, réalise l'émission Sunlive
+          diffusée sur Twitch et YouTube, et a créé le Cosmic, concours de freestyle et showcase.
+        </p>
+        <blockquote>Le luxe du son, accessible à tous.</blockquote>
+      </div>
+    </div>
+  </section>
+  <section class="section section--ivoire">
+    <div class="container">
+      <div class="section-head centered">
+        <span class="eyebrow centered">Nos valeurs</span>
+        <h2>Ce qui nous guide</h2>
+      </div>
+      <div class="grid grid--4">
+        {values.map((v, i) => (
+          <div class="value reveal">
+            <span class="n">0{i + 1}</span>
+            <h3>{v.t}</h3>
+            <p class="muted">{v.d}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">L'équipe</span>
+          <h2>Le bureau</h2>
+        </div>
+      </div>
+      <div class="grid grid--3">
+        {team.map((m) => (
+          <div class="member reveal">
+            <Visual src={m.photo} alt={m.name} ratio="1/1" label={m.name} />
+            <h3>{m.name}</h3>
+            <p class="muted">{m.role}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+<style>
+  .story {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: clamp(2.5rem, 6vw, 6rem);
+    align-items: center;
+  }
+  @media (max-width: 860px) {
+    .story {
+      grid-template-columns: 1fr;
+    }
+  }
+  .story h2 {
+    margin-top: 0;
+  }
+  .value {
+    border-top: 1px solid rgba(11, 11, 11, 0.18);
+    padding-top: 2rem;
+  }
+  .n {
+    font-family: var(--serif);
+    font-style: italic;
+    color: var(--or-fonce);
+  }
+  .member h3 {
+    margin: 1.3rem 0 0.2rem;
+  }
+  .member p {
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+</style>

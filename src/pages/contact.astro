@@ -1,0 +1,115 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import { site } from '../data/site';
+---
+<BaseLayout title="Contact" description="Contacter l'association Le Sunline.">
+  <PageHero eyebrow="Contact" title="Parlons <em>ensemble</em>" lead="Artiste, partenaire, collectivité ou média : écrivez-nous." />
+  <section class="section">
+    <div class="container cols">
+      <div>
+        <span class="eyebrow">Directement</span>
+        <p><a class="mail" href={`mailto:${site.email}`}>{site.email}</a></p>
+        <ul>
+          <li><a href={site.socials.instagram} target="_blank" rel="noopener">Instagram</a></li>
+          <li><a href={site.socials.youtube} target="_blank" rel="noopener">YouTube</a></li>
+          <li><a href={site.socials.twitch} target="_blank" rel="noopener">Twitch</a></li>
+        </ul>
+      </div>
+      {
+        site.formEndpoint ? (
+          <form action={site.formEndpoint} method="POST">
+            <label>Nom<input name="nom" required autocomplete="name" /></label>
+            <label>Email<input type="email" name="email" required autocomplete="email" /></label>
+            <label>
+              Vous êtes
+              <select name="profil">
+                <option>Artiste</option>
+                <option>Collectivité / mairie</option>
+                <option>Partenaire</option>
+                <option>Média</option>
+                <option>Autre</option>
+              </select>
+            </label>
+            <label>Message<textarea name="message" rows="6" required></textarea></label>
+            <button class="btn btn--plein" type="submit">Envoyer</button>
+          </form>
+        ) : (
+          <div class="note">
+            <p class="muted">Le formulaire de contact sera activé prochainement. En attendant, écrivez-nous par email.</p>
+            <a class="btn btn--plein" href={`mailto:${site.email}`}>Écrire un email</a>
+          </div>
+        )
+      }
+    </div>
+  </section>
+</BaseLayout>
+<style>
+  .cols {
+    display: grid;
+    grid-template-columns: 1fr 1.3fr;
+    gap: clamp(3rem, 7vw, 7rem);
+  }
+  @media (max-width: 860px) {
+    .cols {
+      grid-template-columns: 1fr;
+    }
+  }
+  .mail {
+    font-family: var(--serif);
+    font-size: clamp(1.6rem, 3vw, 2.4rem);
+    color: var(--or-clair);
+  }
+  ul {
+    list-style: none;
+    padding: 0;
+    margin: 2rem 0 0;
+  }
+  li a {
+    font-size: 0.72rem;
+    letter-spacing: 0.26em;
+    text-transform: uppercase;
+    line-height: 2.6;
+    color: var(--taupe-clair);
+  }
+  li a:hover {
+    color: var(--or-clair);
+  }
+  form {
+    display: grid;
+    gap: 1.6rem;
+  }
+  label {
+    display: grid;
+    gap: 0.5rem;
+    font-size: 0.66rem;
+    letter-spacing: 0.26em;
+    text-transform: uppercase;
+    color: var(--or);
+  }
+  input,
+  select,
+  textarea {
+    font: inherit;
+    font-size: 1rem;
+    letter-spacing: normal;
+    text-transform: none;
+    color: var(--ivoire);
+    background: transparent;
+    border: 0;
+    border-bottom: 1px solid rgba(201, 162, 75, 0.35);
+    padding: 0.7rem 0;
+  }
+  select option {
+    background: var(--noir);
+  }
+  input:focus,
+  select:focus,
+  textarea:focus {
+    outline: none;
+    border-color: var(--or-clair);
+  }
+  form .btn {
+    justify-self: start;
+  }
+</style>

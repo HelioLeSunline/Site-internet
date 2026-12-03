@@ -1,0 +1,96 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import EditionCard from '../../components/EditionCard.astro';
+const editions = (await getCollection('cosmic')).sort((a, b) => a.data.edition - b.data.edition);
+const totalCandidats = editions.reduce((n, e) => n + (e.data.stats.candidats ?? 0), 0);
+const totalSpectateurs = editions.reduce((n, e) => n + (e.data.stats.spectateurs ?? 0), 0);
+const steps = [
+  { n: 'I', t: 'Inscriptions', d: 'Le concours est ouvert à tous les freestyleurs, débutants comme confirmés.' },
+  { n: 'II', t: 'Battles', d: 'Les candidats s’affrontent devant un jury et le public, tour après tour.' },
+  { n: 'III', t: 'Showcase', d: 'La soirée se conclut sur scène avec les artistes accompagnés par Le Sunline.' },
+];
+---
+<BaseLayout title="Cosmic" description="Cosmic, le concours de freestyle et showcase imaginé par Le Sunline.">
+  <PageHero
+    eyebrow="Concept original"
+    title="Cosmic, <em>freestyle</em> &amp; showcase"
+    lead={`Un concept imaginé et produit par Le Sunline : un concours de freestyle ouvert à tous, suivi d'un showcase. ${editions.length} éditions à ce jour.`}
+  />
+  <section class="section section--ivoire">
+    <div class="container">
+      <div class="grid steps">
+        {
+          steps.map((s) => (
+            <div class="step reveal">
+              <span class="n">{s.n}</span>
+              <h3>{s.t}</h3>
+              <p class="muted">{s.d}</p>
+            </div>
+          ))
+        }
+      </div>
+      {
+        (totalCandidats > 0 || totalSpectateurs > 0) && (
+          <p class="totals reveal">
+            {totalCandidats > 0 && <span><strong>{totalCandidats}</strong> candidats</span>}
+            {totalSpectateurs > 0 && <span><strong>{totalSpectateurs}</strong> spectateurs</span>}
+          </p>
+        )
+      }
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+      <div class="section-head"><h2 class="reveal">Les éditions</h2></div>
+      <div class="grid grid--3">
+        {
+          editions.map((e) => (
+            <EditionCard
+              href={`/cosmic/${e.id}/`}
+              kicker={`Édition ${e.data.edition} · ${e.data.location}`}
+              title={e.data.title}
+              summary={e.data.summary}
+              date={e.data.date}
+              cover={e.data.cover}
+              youtubeId={e.data.youtubeId}
+            />
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+<style>
+  .steps {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  }
+  .step {
+    border-top: 1px solid rgba(11, 11, 11, 0.18);
+    padding-top: 2rem;
+  }
+  .n {
+    font-family: var(--serif);
+    font-style: italic;
+    color: var(--or-fonce);
+    font-size: 1.1rem;
+  }
+  .totals {
+    margin: 4rem 0 0;
+    display: flex;
+    gap: 3rem;
+    justify-content: center;
+    font-size: 0.7rem;
+    letter-spacing: 0.26em;
+    text-transform: uppercase;
+  }
+  .totals strong {
+    font-family: var(--serif);
+    font-weight: 300;
+    font-size: 3rem;
+    letter-spacing: 0;
+    margin-right: 0.6rem;
+    color: var(--or-fonce);
+  }
+</style>
