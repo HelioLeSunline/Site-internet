@@ -103,9 +103,10 @@ h2 em,
   color: transparent;
   -webkit-text-stroke: 1.5px currentColor;
 }
+/* Jamais d'or sur les titres (demande du propriétaire) */
 h1 em,
 h2 em {
-  -webkit-text-stroke-color: var(--or);
+  -webkit-text-stroke-color: var(--blanc);
 }
 .section--clair h2 em {
   -webkit-text-stroke-color: var(--noir);
