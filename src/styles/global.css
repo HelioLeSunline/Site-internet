@@ -14,6 +14,8 @@
   --accent: #ffffff; /* les accents restent blancs, comme le logo */
   --encre: #0a0a0a; /* accent sur fond clair */
   --clair: #ecebe7;
+  --or: #d4a93c; /* touche de jaune or, à utiliser avec parcimonie */
+  --or-fonce: #9a7420; /* or lisible sur fond clair */
 
   --display: 'Archivo Variable', 'Arial Black', Arial, sans-serif;
   --texte: 'Archivo Variable', 'Helvetica Neue', Arial, sans-serif;
@@ -103,7 +105,7 @@ h2 em,
 }
 h1 em,
 h2 em {
-  -webkit-text-stroke-color: var(--blanc);
+  -webkit-text-stroke-color: var(--or);
 }
 .section--clair h2 em {
   -webkit-text-stroke-color: var(--noir);
@@ -123,7 +125,7 @@ p {
   font-weight: 600;
   letter-spacing: 0.3em;
   text-transform: uppercase;
-  color: var(--accent);
+  color: var(--or);
   margin-bottom: 1.4rem;
 }
 .eyebrow::before {
@@ -176,7 +178,7 @@ p {
   color: #55554f;
 }
 .section--clair .eyebrow {
-  color: var(--encre);
+  color: var(--or-fonce);
 }
 
 .section--noir-2 {
@@ -288,7 +290,7 @@ p {
   font-weight: 600;
   letter-spacing: 0.28em;
   text-transform: uppercase;
-  color: var(--accent);
+  color: var(--or);
   display: inline-flex;
   gap: 0.7rem;
   align-items: center;
